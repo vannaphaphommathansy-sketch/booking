@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ລະບົບຈອງຫ້ອງປະຊຸມ - ກະຊວງເຕັກໂນໂລຊີ ແລະ ການສື່ສານ</title>
+    <title>ລະບົບຈອງຫ້ອງປະຊຸມ</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,30 +19,30 @@
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
         .blue-shadow { box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.22); }
         .card-glass { background: #FFFFFF; border: 1px solid #E2E8F0; }
+        .inp { width: 100%; padding: 0.75rem; background: #fff; border: 1px solid #CBD5E1; border-radius: 0.75rem; font-size: 0.875rem; }
+        .inp:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 1px #2563EB; }
+        .inp[readonly] { background: #F1F5F9; color: #475569; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
 
-    <!-- Header -->
+    <!-- ================= HEADER ================= -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-3 w-full sm:w-auto">
-                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl shadow-sm shrink-0">
-                    <i class="fa-solid fa-building-columns"></i>
-                </div>
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full lg:w-auto">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl shadow-sm shrink-0"><i class="fa-solid fa-building-columns"></i></div>
                 <div>
                     <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">ລະບົບຈອງຫ້ອງປະຊຸມ</h1>
-                    <p class="text-xs text-blue-600 font-medium">ກະຊວງເຕັກໂນໂລຊີ ແລະ ການສື່ສານ</p>
+                    <p id="orgName" class="text-xs text-blue-600 font-medium"></p>
                 </div>
             </div>
-
-            <div class="flex items-center gap-2 w-full sm:w-auto bg-slate-100 p-1 rounded-xl border border-slate-200">
-                <button id="tabBooking" onclick="switchView('booking')" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm cursor-pointer">
-                    <i class="fa-regular fa-calendar-check mr-1.5"></i>ຈອງຫ້ອງປະຊຸມ
-                </button>
-                <button id="tabAdmin" onclick="switchView('admin')" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
-                    <i class="fa-solid fa-lock mr-1.5"></i>ຜູ້ດູແລລະບົບ
-                </button>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <button id="tabBooking" onclick="switchView('booking')" class="flex-1 sm:flex-initial px-3 py-2 rounded-lg text-sm font-semibold cursor-pointer"><i class="fa-regular fa-calendar-check mr-1.5"></i>ຈອງຫ້ອງ</button>
+                    <button id="tabMine" onclick="switchView('mine')" class="hidden flex-1 sm:flex-initial px-3 py-2 rounded-lg text-sm font-semibold cursor-pointer"><i class="fa-solid fa-list-check mr-1.5"></i>ການຈອງຂອງຂ້ອຍ</button>
+                    <button id="tabAdmin" onclick="switchView('admin')" class="hidden flex-1 sm:flex-initial px-3 py-2 rounded-lg text-sm font-semibold cursor-pointer"><i class="fa-solid fa-user-shield mr-1.5"></i>ຜູ້ດູແລ</button>
+                </div>
+                <div id="authArea" class="flex items-center justify-end gap-2"></div>
             </div>
         </div>
     </header>
@@ -50,51 +50,40 @@
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
         <div id="statusBanner" class="hidden"></div>
 
-        <!-- ================= PUBLIC BOOKING VIEW ================= -->
+        <!-- ================= BOOKING VIEW (home) ================= -->
         <section id="bookingView" class="space-y-6">
-
-            <!-- Step 1 -->
             <div class="card-glass rounded-2xl p-4 sm:p-6 shadow-sm">
                 <div class="flex items-center justify-between mb-4 gap-2 flex-wrap">
                     <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">1</span>
-                        ເລືອກຫ້ອງປະຊຸມ
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">1</span>ເລືອກຫ້ອງປະຊຸມ
                     </h2>
-                    <span class="text-xs text-slate-600 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
-                        <i class="fa-regular fa-clock text-blue-600 mr-1"></i>ເປີດບໍລິການ: 08:00 - 17:00
-                    </span>
+                    <span id="hoursChip" class="text-xs text-slate-600 bg-slate-100 px-3 py-1 rounded-full border border-slate-200"></span>
                 </div>
                 <div id="roomSelectorGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
             </div>
 
-            <!-- Step 2 & 3 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-5 card-glass rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                                <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">2</span>
-                                ເລືອກວັນທີ
+                                <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">2</span>ເລືອກວັນທີ
                             </h2>
                             <button onclick="goToToday()" class="text-xs text-blue-600 hover:text-blue-700 underline font-semibold cursor-pointer">ມື້ນີ້</button>
                         </div>
-
                         <div class="flex items-center justify-between bg-slate-100 px-3 py-2.5 rounded-xl border border-slate-200 mb-3">
                             <button onclick="changeMonth(-1)" class="w-9 h-9 rounded-lg hover:bg-white text-blue-600 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
                             <span id="calendarMonthYear" class="font-bold text-sm sm:text-base text-slate-900"></span>
                             <button onclick="changeMonth(1)" class="w-9 h-9 rounded-lg hover:bg-white text-blue-600 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button>
                         </div>
-
                         <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-blue-600 mb-2">
                             <div>ອາທິດ</div><div>ຈັນ</div><div>ອັງຄານ</div><div>ພຸດ</div><div>ພະຫັດ</div><div>ສຸກ</div><div>ເສົາ</div>
                         </div>
                         <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
-                        <p class="text-[11px] text-slate-400 mt-3">* ເປີດໃຫ້ຈອງສະເພາະວັນຈັນ - ວັນສຸກ</p>
+                        <p id="workdaysNote" class="text-[11px] text-slate-400 mt-3"></p>
                     </div>
-
                     <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
-                        <span>ວັນທີເລືອກ:</span>
-                        <span id="selectedDateDisplay" class="font-bold text-blue-600 text-sm"></span>
+                        <span>ວັນທີເລືອກ:</span><span id="selectedDateDisplay" class="font-bold text-blue-600 text-sm"></span>
                     </div>
                 </div>
 
@@ -102,8 +91,7 @@
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                                <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">3</span>
-                                ເລືອກຊ່ວງເວລາ
+                                <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">3</span>ເລືອກຊ່ວງເວລາ
                             </h2>
                             <div class="flex items-center gap-3 text-xs flex-wrap">
                                 <span class="flex items-center gap-1 text-slate-600"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> ວ່າງ</span>
@@ -112,62 +100,63 @@
                                 <span class="flex items-center gap-1 text-rose-600"><span class="w-3 h-3 rounded bg-rose-50 border border-rose-200 inline-block"></span> ຈອງແລ້ວ</span>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-500 mb-3">* ສາມາດກົດເລືອກໄດ້ຫຼາຍຊົ່ວໂມງ (08:00 - 17:00 ໂມງ)</p>
+                        <p class="text-xs text-slate-500 mb-3">* ສາມາດກົດເລືອກໄດ້ຫຼາຍຊົ່ວໂມງ</p>
                         <div id="timeSlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
                     </div>
-
                     <div class="mt-5 pt-4 border-t border-slate-200">
-                        <h3 class="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
-                            <i class="fa-solid fa-list-check text-blue-600"></i>
-                            ຊ່ວງເວລາທີ່ມີການຈອງແລ້ວຂອງຫ້ອງນີ້ໃນວັນທີເລືອກ:
-                        </h3>
+                        <h3 class="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5"><i class="fa-solid fa-list-check text-blue-600"></i>ຊ່ວງເວລາທີ່ມີການຈອງແລ້ວຂອງຫ້ອງນີ້ໃນວັນທີເລືອກ:</h3>
                         <div id="dailyRoomSchedule" class="space-y-1.5 max-h-32 overflow-y-auto pr-1"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Step 4 -->
             <div class="card-glass rounded-2xl p-4 sm:p-6 shadow-sm border-t-4 border-t-blue-600">
                 <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
-                    <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">4</span>
-                    ຂໍ້ມູນຜູ້ຈອງ ແລະ ຢືນຢັນການຈອງ
+                    <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">4</span>ຂໍ້ມູນຜູ້ຈອງ ແລະ ຢືນຢັນການຈອງ
                 </h2>
 
-                <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <!-- shown when NOT logged in -->
+                <div id="loginPrompt" class="hidden rounded-xl bg-blue-50 border border-blue-200 p-5 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-user-lock"></i></div>
+                    <p class="text-sm font-semibold text-slate-900">ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນຈອງຫ້ອງ</p>
+                    <p class="text-xs text-slate-600 mt-1">ເລືອກຫ້ອງ, ວັນທີ ແລະ ເວລາໄວ້ໄດ້ເລີຍ — ຫຼັງເຂົ້າສູ່ລະບົບ ການເລືອກຂອງທ່ານຈະຍັງຢູ່. ທ່ານຈະເຫັນສະຖານະການຈອງໃນ "ການຈອງຂອງຂ້ອຍ".</p>
+                    <div class="mt-4 flex flex-col sm:flex-row gap-2 justify-center">
+                        <button onclick="openAuth('login')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"><i class="fa-solid fa-right-to-bracket mr-1.5"></i>ເຂົ້າສູ່ລະບົບ</button>
+                        <button onclick="openAuth('signup')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-blue-300 text-blue-700 font-bold text-sm cursor-pointer"><i class="fa-solid fa-user-plus mr-1.5"></i>ສະໝັກໃຊ້ງານ</button>
+                    </div>
+                </div>
+
+                <!-- shown when logged in -->
+                <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4 hidden">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="bookerName" class="block text-xs font-semibold text-slate-700 mb-1.5">ຊື່ ແລະ ນາມສະກຸນຜູ້ຈອງ <span class="text-rose-500">*</span></label>
-                            <input type="text" id="bookerName" required placeholder="ຕົວຢ່າງ: ທ່ານ ສົມຊາຍ ວົງສະຫວັນ"
-                                class="w-full px-3 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600">
+                            <input type="text" id="bookerName" required maxlength="100" class="inp">
                         </div>
                         <div>
                             <label for="bookerPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">ເບີໂທລະສັບຕິດຕໍ່ <span class="text-rose-500">*</span></label>
-                            <input type="tel" id="bookerPhone" required placeholder="ຕົວຢ່າງ: 020 5555 1234"
-                                class="w-full px-3 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600">
+                            <input type="tel" id="bookerPhone" required maxlength="30" class="inp">
                         </div>
                         <div>
-                            <label for="attendees" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                ຈຳນວນຜູ້ເຂົ້າຮ່ວມ <span class="text-rose-500">*</span>
-                                <span id="attendeesLimitHint" class="text-blue-600 font-medium"></span>
-                            </label>
-                            <input type="number" id="attendees" required min="1" step="1" placeholder="ຕົວຢ່າງ: 8"
-                                class="w-full px-3 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600">
+                            <label for="bookerEmail" class="block text-xs font-semibold text-slate-700 mb-1.5">ອີເມວຂອງບັນຊີ</label>
+                            <input type="email" id="bookerEmail" readonly class="inp">
                         </div>
                         <div>
+                            <label for="attendees" class="block text-xs font-semibold text-slate-700 mb-1.5">ຈຳນວນຜູ້ເຂົ້າຮ່ວມ <span class="text-rose-500">*</span> <span id="attendeesLimitHint" class="text-blue-600 font-medium"></span></label>
+                            <input type="number" id="attendees" required min="1" step="1" placeholder="ຕົວຢ່າງ: 8" class="inp">
+                        </div>
+                        <div class="sm:col-span-2">
                             <label for="meetingTopic" class="block text-xs font-semibold text-slate-700 mb-1.5">ຫົວຂໍ້ປະຊຸມ / ກົມ-ພະແນກ</label>
-                            <input type="text" id="meetingTopic" placeholder="ຕົວຢ່າງ: ປະຊຸມວຽກງານໄອທີ"
-                                class="w-full px-3 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600">
+                            <input type="text" id="meetingTopic" maxlength="200" placeholder="ຕົວຢ່າງ: ປະຊຸມວຽກງານໄອທີ" class="inp">
                         </div>
                     </div>
-
                     <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div class="space-y-1 text-xs sm:text-sm">
                             <div class="text-slate-500">ສະຫຼຸບລາຍການທີ່ເລືອກ:</div>
                             <div id="bookingSelectionSummary" class="font-semibold text-slate-900"></div>
-                            <div class="text-[11px] text-slate-500">ການຈອງຈະມີຜົນຫຼັງຈາກຜູ້ດູແລລະບົບອະນຸມັດ.</div>
+                            <div class="text-[11px] text-slate-500">ການຈອງຈະມີຜົນຫຼັງຈາກຜູ້ດູແລອະນຸມັດ. ເບິ່ງສະຖານະໄດ້ທີ່ "ການຈອງຂອງຂ້ອຍ".</div>
                         </div>
-                        <button type="submit" id="submitBookingBtn"
-                            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base transition blue-shadow flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                        <button type="submit" id="submitBookingBtn" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base transition blue-shadow flex items-center justify-center gap-2 shrink-0 cursor-pointer">
                             <i class="fa-solid fa-paper-plane"></i><span>ສົ່ງຄຳຂໍຈອງຫ້ອງ</span>
                         </button>
                     </div>
@@ -175,65 +164,78 @@
             </div>
         </section>
 
-        <!-- ================= ADMIN VIEW ================= -->
-        <section id="adminView" class="hidden space-y-6">
-
-            <!-- Login box (shown until admin signs in) -->
-            <div id="adminLoginBox" class="max-w-md mx-auto card-glass rounded-2xl p-6 shadow-sm">
-                <div class="text-center mb-5">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-3">
-                        <i class="fa-solid fa-user-shield"></i>
-                    </div>
-                    <h2 class="text-lg font-bold text-slate-900">ເຂົ້າສູ່ລະບົບຜູ້ດູແລ</h2>
-                    <p class="text-xs text-slate-500 mt-1">ສະເພາະຜູ້ດູແລລະບົບເທົ່ານັ້ນທີ່ເບິ່ງການຈອງທັງໝົດ, ສະຖິຕິ ແລະ ອະນຸມັດໄດ້</p>
+        <!-- ================= AUTH VIEW (login / sign up) ================= -->
+        <section id="authView" class="hidden">
+            <div class="max-w-md mx-auto card-glass rounded-2xl p-6 shadow-sm">
+                <div class="flex gap-1 bg-slate-100 p-1 rounded-xl mb-5">
+                    <button id="authTabLogin" onclick="setAuthMode('login')" class="flex-1 py-2 rounded-lg text-sm font-semibold cursor-pointer">ເຂົ້າສູ່ລະບົບ</button>
+                    <button id="authTabSignup" onclick="setAuthMode('signup')" class="flex-1 py-2 rounded-lg text-sm font-semibold cursor-pointer">ສະໝັກໃຊ້ງານ</button>
                 </div>
-                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                    <div>
-                        <label for="adminUser" class="block text-xs font-semibold text-slate-700 mb-1.5">ຊື່ຜູ້ໃຊ້</label>
-                        <input type="text" id="adminUser" autocomplete="username" required
-                            class="w-full px-3 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600">
-                    </div>
-                    <div>
-                        <label for="adminPass" class="block text-xs font-semibold text-slate-700 mb-1.5">ລະຫັດຜ່ານ</label>
-                        <input type="password" id="adminPass" autocomplete="current-password" required
-                            class="w-full px-3 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600">
-                    </div>
-                    <p id="adminLoginError" class="hidden text-xs text-rose-600 font-medium">
-                        <i class="fa-solid fa-circle-xmark mr-1"></i>ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ
-                    </p>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition cursor-pointer">
-                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i>ເຂົ້າສູ່ລະບົບ
-                    </button>
+
+                <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div><label for="loginEmail" class="block text-xs font-semibold text-slate-700 mb-1.5">ອີເມວ</label>
+                        <input id="loginEmail" type="text" autocomplete="username" required class="inp"></div>
+                    <div><label for="loginPass" class="block text-xs font-semibold text-slate-700 mb-1.5">ລະຫັດຜ່ານ</label>
+                        <input id="loginPass" type="password" autocomplete="current-password" required class="inp"></div>
+                    <p id="loginError" class="hidden text-xs text-rose-600 font-medium"></p>
+                    <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"><i class="fa-solid fa-right-to-bracket mr-1.5"></i>ເຂົ້າສູ່ລະບົບ</button>
+                    <p class="text-[11px] text-slate-500 text-center">ລືມລະຫັດຜ່ານ? ກະລຸນາຕິດຕໍ່ຜູ້ດູແລລະບົບ.</p>
+                </form>
+
+                <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-4 hidden">
+                    <div><label for="suName" class="block text-xs font-semibold text-slate-700 mb-1.5">ຊື່ ແລະ ນາມສະກຸນ <span class="text-rose-500">*</span></label>
+                        <input id="suName" type="text" maxlength="100" required class="inp"></div>
+                    <div><label for="suPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">ເບີໂທລະສັບ <span class="text-rose-500">*</span></label>
+                        <input id="suPhone" type="tel" maxlength="30" required placeholder="020 5555 1234" class="inp"></div>
+                    <div><label for="suEmail" class="block text-xs font-semibold text-slate-700 mb-1.5">ອີເມວ <span class="text-rose-500">*</span></label>
+                        <input id="suEmail" type="email" required autocomplete="email" class="inp"></div>
+                    <div><label for="suPass" class="block text-xs font-semibold text-slate-700 mb-1.5">ລະຫັດຜ່ານ (ຢ່າງໜ້ອຍ 6 ຕົວ) <span class="text-rose-500">*</span></label>
+                        <input id="suPass" type="password" minlength="6" required autocomplete="new-password" class="inp"></div>
+                    <div><label for="suPass2" class="block text-xs font-semibold text-slate-700 mb-1.5">ຢືນຢັນລະຫັດຜ່ານ <span class="text-rose-500">*</span></label>
+                        <input id="suPass2" type="password" minlength="6" required autocomplete="new-password" class="inp"></div>
+                    <p id="signupError" class="hidden text-xs text-rose-600 font-medium"></p>
+                    <button type="submit" id="signupBtn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"><i class="fa-solid fa-user-plus mr-1.5"></i>ສະໝັກໃຊ້ງານ</button>
                 </form>
             </div>
+        </section>
 
-            <!-- Admin dashboard (hidden until login) -->
-            <div id="adminContent" class="hidden space-y-6">
+        <!-- ================= MY BOOKINGS ================= -->
+        <section id="mineView" class="hidden space-y-4">
+            <div class="card-glass rounded-2xl p-4 sm:p-6 shadow-sm">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-list-check text-blue-600"></i>ການຈອງຂອງຂ້ອຍ</h2>
+                <p class="text-xs text-slate-500 mt-1">ສະຖານະອັບເດດອັດຕະໂນມັດ. ທ່ານຍົກເລີກໄດ້ສະເພາະການຈອງທີ່ຍັງ "ລໍຖ້າອະນຸມັດ". ການອະນຸມັດ ແລະ ບໍ່ອະນຸມັດ ແມ່ນຜູ້ດູແລລະບົບເປັນຜູ້ຕັດສິນ.</p>
+            </div>
+            <div id="myBookingsList" class="space-y-3"></div>
+        </section>
 
+        <!-- ================= ADMIN VIEW ================= -->
+        <section id="adminView" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex gap-1 bg-white border border-slate-200 p-1 rounded-xl">
+                    <button id="atBookings" onclick="setAdminTab('bookings')" class="px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer"><i class="fa-solid fa-calendar-days mr-1.5"></i>ການຈອງ</button>
+                    <button id="atRooms" onclick="setAdminTab('rooms')" class="px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer"><i class="fa-solid fa-door-open mr-1.5"></i>ຫ້ອງປະຊຸມ</button>
+                    <button id="atSettings" onclick="setAdminTab('settings')" class="px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer"><i class="fa-solid fa-gear mr-1.5"></i>ຕັ້ງຄ່າ</button>
+                </div>
+            </div>
+
+            <div id="adminTabBookings" class="space-y-6">
                 <div class="card-glass rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-chart-line text-blue-600"></i>ສະຫຼຸບການນຳໃຊ້ຫ້ອງປະຊຸມປະຈຳອາທິດ
-                        </h2>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-chart-line text-blue-600"></i>ສະຫຼຸບການນຳໃຊ້ຫ້ອງປະຊຸມປະຈຳອາທິດ</h2>
                         <p id="adminWeekRangeText" class="text-xs sm:text-sm text-blue-600 font-medium mt-1"></p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <div class="flex items-center gap-1 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
-                            <button onclick="changeAdminWeek(-1)" class="px-3 py-1.5 rounded-lg hover:bg-white text-xs font-medium text-slate-700 cursor-pointer"><i class="fa-solid fa-chevron-left text-blue-600 mr-1"></i>ອາທິດກ່ອນ</button>
-                            <button onclick="resetAdminWeek()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white cursor-pointer">ອາທິດນີ້</button>
-                            <button onclick="changeAdminWeek(1)" class="px-3 py-1.5 rounded-lg hover:bg-white text-xs font-medium text-slate-700 cursor-pointer">ອາທິດໜ້າ<i class="fa-solid fa-chevron-right text-blue-600 ml-1"></i></button>
-                        </div>
-                        <button onclick="handleAdminLogout()" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
-                            <i class="fa-solid fa-right-from-bracket mr-1"></i>ອອກຈາກລະບົບ
-                        </button>
+                    <div class="flex items-center gap-1 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                        <button onclick="changeAdminWeek(-1)" class="px-3 py-1.5 rounded-lg hover:bg-white text-xs font-medium text-slate-700 cursor-pointer"><i class="fa-solid fa-chevron-left text-blue-600 mr-1"></i>ອາທິດກ່ອນ</button>
+                        <button onclick="resetAdminWeek()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white cursor-pointer">ອາທິດນີ້</button>
+                        <button onclick="changeAdminWeek(1)" class="px-3 py-1.5 rounded-lg hover:bg-white text-xs font-medium text-slate-700 cursor-pointer">ອາທິດໜ້າ<i class="fa-solid fa-chevron-right text-blue-600 ml-1"></i></button>
                     </div>
                 </div>
 
-                <!-- KPI cards -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="card-glass rounded-2xl p-4 border-l-4 border-l-blue-600 shadow-sm">
                         <div class="text-xs text-slate-500 font-medium">ການຈອງໃນອາທິດນີ້</div>
                         <div class="mt-2"><span id="statTotalBookings" class="text-3xl font-bold text-slate-900">0</span> <span class="text-xs text-blue-600 font-medium">ຄັ້ງ</span></div>
+                        <div class="text-[11px] text-slate-500 mt-1">ບໍ່ອະນຸມັດ / ຍົກເລີກ <span id="statRejected" class="font-bold text-slate-700">0</span></div>
                     </div>
                     <div class="card-glass rounded-2xl p-4 border-l-4 border-l-amber-500 shadow-sm">
                         <div class="text-xs text-slate-500 font-medium">ລໍຖ້າອະນຸມັດ</div>
@@ -250,50 +252,33 @@
                     </div>
                 </div>
 
-                <!-- Room usage -->
                 <div class="card-glass rounded-2xl p-4 sm:p-6 shadow-sm">
-                    <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-chart-bar text-blue-600"></i>ອັດຕາການນຳໃຊ້ແຕ່ລະຫ້ອງປະຊຸມ (ປະຈຳອາທິດ)
-                    </h3>
+                    <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-chart-bar text-blue-600"></i>ອັດຕາການນຳໃຊ້ແຕ່ລະຫ້ອງ (ປະຈຳອາທິດ)</h3>
                     <div id="roomUsageBars" class="space-y-4"></div>
                 </div>
 
-                <!-- All bookings -->
                 <div class="card-glass rounded-2xl p-4 sm:p-6 shadow-sm">
                     <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 mb-4">
-                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-table-list text-blue-600"></i>ລາຍການຈອງທັງໝົດ
-                        </h3>
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-table-list text-blue-600"></i>ລາຍການຈອງທັງໝົດ</h3>
                         <div class="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
                             <select id="adminStatusFilter" onchange="renderAdminDashboard()" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-600">
                                 <option value="all">ທຸກສະຖານະ</option>
                                 <option value="pending">ລໍຖ້າອະນຸມັດ</option>
                                 <option value="approved">ອະນຸມັດແລ້ວ</option>
+                                <option value="rejected">ບໍ່ອະນຸມັດ</option>
+                                <option value="cancelled">ຜູ້ໃຊ້ຍົກເລີກ</option>
                             </select>
-                            <select id="adminRoomFilter" onchange="renderAdminDashboard()" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-600">
-                                <option value="all">ທຸກຫ້ອງປະຊຸມ</option>
-                                <option value="room3">ຫ້ອງປະຊຸມຊັ້ນ 2</option>
-                                <option value="room1">ຫ້ອງປະຊຸມຊັ້ນ 3</option>
-                                <option value="room2">ຫ້ອງປະຊຸມຊັ້ນ 5</option>
-                            </select>
-                            <input type="text" id="adminSearchInput" oninput="renderAdminDashboard()" placeholder="ຄົ້ນຫາຊື່ ຫຼື ເບີໂທ..."
-                                class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-600">
+                            <select id="adminRoomFilter" onchange="renderAdminDashboard()" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-600"></select>
+                            <input type="text" id="adminSearchInput" oninput="renderAdminDashboard()" placeholder="ຄົ້ນຫາຊື່, ເບີໂທ, ອີເມວ..." class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-600">
                         </div>
                     </div>
-
                     <div class="overflow-x-auto rounded-xl border border-slate-200">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-100 text-slate-700 text-xs border-b border-slate-200">
-                                    <th class="py-3 px-4 font-semibold">ວັນທີ</th>
-                                    <th class="py-3 px-4 font-semibold">ຫ້ອງປະຊຸມ</th>
-                                    <th class="py-3 px-4 font-semibold">ຊ່ວງເວລາ</th>
-                                    <th class="py-3 px-4 font-semibold">ຜູ້ຈອງ</th>
-                                    <th class="py-3 px-4 font-semibold">ເບີໂທ</th>
-                                    <th class="py-3 px-4 font-semibold text-center">ຈຳນວນຄົນ</th>
-                                    <th class="py-3 px-4 font-semibold">ຫົວຂໍ້</th>
-                                    <th class="py-3 px-4 font-semibold">ສະຖານະ</th>
-                                    <th class="py-3 px-4 font-semibold text-center">ຈັດການ</th>
+                                    <th class="py-3 px-4 font-semibold">ວັນທີ</th><th class="py-3 px-4 font-semibold">ຫ້ອງ</th><th class="py-3 px-4 font-semibold">ຊ່ວງເວລາ</th>
+                                    <th class="py-3 px-4 font-semibold">ຜູ້ຈອງ</th><th class="py-3 px-4 font-semibold text-center">ຈຳນວນ</th><th class="py-3 px-4 font-semibold">ຫົວຂໍ້</th>
+                                    <th class="py-3 px-4 font-semibold">ສະຖານະ</th><th class="py-3 px-4 font-semibold text-center">ຈັດການ</th>
                                 </tr>
                             </thead>
                             <tbody id="adminBookingsTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm bg-white"></tbody>
@@ -301,13 +286,45 @@
                     </div>
                 </div>
             </div>
+
+            <div id="adminTabRooms" class="hidden space-y-6">
+                <div class="card-glass rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-door-open text-blue-600"></i>ຈັດການຫ້ອງປະຊຸມ</h3>
+                    <p class="text-xs text-slate-500 mb-4">ເພີ່ມຫ້ອງ, ແກ້ຊື່, ກຳນົດຈຳນວນຄົນສູງສຸດ. ຫ້ອງໃໝ່ຈະປາກົດໃຫ້ທຸກຄົນພາຍໃນບໍ່ເທົ່າໃດວິນາທີ. ຫ້ອງທີ່ປິດໃຊ້ງານຈະບໍ່ສະແດງໃຫ້ຜູ້ໃຊ້ຈອງ (ຂໍ້ມູນການຈອງເກົ່າຍັງຢູ່).</p>
+                    <div id="roomsAdminList" class="space-y-2"></div>
+                    <div class="mt-5 pt-4 border-t border-slate-200">
+                        <h4 class="text-sm font-bold text-slate-800 mb-3"><i class="fa-solid fa-plus text-blue-600 mr-1.5"></i>ເພີ່ມຫ້ອງໃໝ່</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                            <div class="sm:col-span-6"><label class="block text-xs font-semibold text-slate-700 mb-1.5" for="newRoomName">ຊື່ຫ້ອງ</label>
+                                <input id="newRoomName" type="text" maxlength="100" placeholder="ຕົວຢ່າງ: ຫ້ອງປະຊຸມຊັ້ນ 4" class="inp"></div>
+                            <div class="sm:col-span-3"><label class="block text-xs font-semibold text-slate-700 mb-1.5" for="newRoomCap">ຈຳນວນຄົນສູງສຸດ</label>
+                                <input id="newRoomCap" type="number" min="1" max="1000" placeholder="12" class="inp"></div>
+                            <div class="sm:col-span-3"><button onclick="addRoom()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"><i class="fa-solid fa-plus mr-1"></i>ເພີ່ມຫ້ອງ</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminTabSettings" class="hidden space-y-6">
+                <div class="card-glass rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-gear text-blue-600"></i>ຕັ້ງຄ່າຂອງໜ່ວຍງານ</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1.5" for="setOrgName">ຊື່ກະຊວງ / ໜ່ວຍງານ</label><input id="setOrgName" type="text" maxlength="150" class="inp"></div>
+                        <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1.5" for="setOrgSub">ຊື່ພາສາອັງກິດ (ບໍ່ບັງຄັບ)</label><input id="setOrgSub" type="text" maxlength="150" class="inp"></div>
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1.5" for="setOpen">ເປີດບໍລິການ (ຊົ່ວໂມງ 0-23)</label><input id="setOpen" type="number" min="0" max="23" class="inp"></div>
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1.5" for="setClose">ປິດບໍລິການ (ຊົ່ວໂມງ 1-24)</label><input id="setClose" type="number" min="1" max="24" class="inp"></div>
+                        <div class="sm:col-span-2"><div class="block text-xs font-semibold text-slate-700 mb-1.5">ວັນທີ່ເປີດໃຫ້ຈອງ</div><div id="setWorkdays" class="flex flex-wrap gap-2"></div></div>
+                    </div>
+                    <div class="mt-5"><button onclick="saveSettings()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"><i class="fa-solid fa-floppy-disk mr-1.5"></i>ບັນທຶກການຕັ້ງຄ່າ</button></div>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer class="bg-white border-t border-slate-200 py-4 px-4 mt-8">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 text-center">
-            <div>© ກະຊວງເຕັກໂນໂລຊີ ແລະ ການສື່ສານ (Ministry of Technology and Communication)</div>
-            <div class="text-blue-600 font-medium">ເວລາໃຫ້ບໍລິການ: ວັນຈັນ - ວັນສຸກ (08:00 - 17:00 ໂມງ)</div>
+            <div id="footerOrg"></div>
+            <div id="footerHours" class="text-blue-600 font-medium"></div>
         </div>
     </footer>
 
@@ -316,9 +333,11 @@
         <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-start gap-4">
                 <div id="modalIconContainer" class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0"></div>
-                <div class="flex-1">
+                <div class="flex-1 min-w-0">
                     <h3 id="modalTitle" class="text-lg font-bold text-slate-900"></h3>
-                    <p id="modalMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+                    <p id="modalMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed break-words"></p>
+                    <textarea id="modalReason" rows="3" maxlength="500" placeholder="ກະລຸນາລະບຸເຫດຜົນ (ຜູ້ຈອງຈະເຫັນໃນ 'ການຈອງຂອງຂ້ອຍ')" class="hidden mt-3 w-full p-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-600"></textarea>
+                    <p id="modalReasonError" class="hidden text-xs text-rose-600 mt-1">ກະລຸນາປ້ອນເຫດຜົນຢ່າງໜ້ອຍ 3 ຕົວອັກສອນ</p>
                 </div>
             </div>
             <div id="modalActions" class="mt-6 flex justify-end gap-3"></div>
@@ -327,126 +346,201 @@
 
     <script type="module">
         // ==========================================
-        // 0. CONFIG  (edit these 3 values after creating your Supabase project)
+        // 0. CONFIG: the only 2 values to edit for a new Supabase project
         // ==========================================
         const CONFIG = {
-            SUPABASE_URL: 'https://vihivcypjahlwgbwjpto.supabase.co',          // e.g. https://abcdxyz.supabase.co
-            SUPABASE_ANON_KEY: 'sb_publishable_Mo_NCus5EUMEDRB62FMRsQ_7tkhmW2c', // the "anon / public" key (NEVER the service_role key)
-            ADMIN_EMAIL_DOMAIN: 'example.com'                       // username "admin" -> admin@example.com
+            SUPABASE_URL: 'https://vihivcypjahlwgbwjpto.supabase.co',
+            SUPABASE_ANON_KEY: 'sb_publishable_Mo_NCus5EUMEDRB62FMRsQ_7tkhmW2c' // publishable key only. NEVER the secret / service_role key
         };
         const CONFIGURED = !CONFIG.SUPABASE_URL.includes('PASTE') && !CONFIG.SUPABASE_ANON_KEY.includes('PASTE');
-        let sb = null; // Supabase client (only when configured)
-
-        // ==========================================
-        // 1. CONSTANTS
-        // ==========================================
-        // Capacity: floor 2 = 12, floor 3 = 12, floor 5 = 6  (the database enforces this too)
-        const ROOMS = [
-            { id: 'room3', name: 'ຫ້ອງປະຊຸມຊັ້ນ 2', shortName: 'ຫ້ອງປະຊຸມຊັ້ນ 2', maxPeople: 12, icon: 'fa-chalkboard-user' },
-            { id: 'room1', name: 'ຫ້ອງປະຊຸມຊັ້ນ 3', shortName: 'ຫ້ອງປະຊຸມຊັ້ນ 3', maxPeople: 12, icon: 'fa-users-rectangle' },
-            { id: 'room2', name: 'ຫ້ອງປະຊຸມຊັ້ນ 5', shortName: 'ຫ້ອງປະຊຸມຊັ້ນ 5', maxPeople: 6,  icon: 'fa-people-group' }
-        ];
-
-        const TIME_SLOTS = [];
-        for (let h = 8; h < 17; h++) {
-            const a = String(h).padStart(2, '0') + ':00';
-            const b = String(h + 1).padStart(2, '0') + ':00';
-            TIME_SLOTS.push({ id: `${a}-${b}`, label: `${a} - ${b}` });
-        }
+        let sb = null;
+        const REFRESH_MS = 15000; // status / room changes reach every open page within about 15 seconds
 
         const LAO_MONTHS = ['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
         const LAO_DAYS_FULL = ['ວັນອາທິດ','ວັນຈັນ','ວັນອັງຄານ','ວັນພຸດ','ວັນພະຫັດ','ວັນສຸກ','ວັນເສົາ'];
+        const ISO_DAY_NAMES = [null, 'ຈັນ', 'ອັງຄານ', 'ພຸດ', 'ພະຫັດ', 'ສຸກ', 'ເສົາ', 'ອາທິດ'];
+        const ROOM_ICONS = ['fa-chalkboard-user', 'fa-users-rectangle', 'fa-people-group', 'fa-building', 'fa-door-open'];
+        const STATUS = {
+            pending:   { cls: 'bg-amber-50 text-amber-700 border-amber-200',     label: 'ລໍຖ້າອະນຸມັດ', icon: 'fa-hourglass-half' },
+            approved:  { cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', label: 'ອະນຸມັດແລ້ວ',  icon: 'fa-circle-check' },
+            rejected:  { cls: 'bg-rose-50 text-rose-700 border-rose-200',         label: 'ບໍ່ອະນຸມັດ',    icon: 'fa-circle-xmark' },
+            cancelled: { cls: 'bg-slate-100 text-slate-600 border-slate-300',     label: 'ຍົກເລີກແລ້ວ',   icon: 'fa-ban' }
+        };
 
         // ==========================================
-        // 2. HELPERS + STATE
+        // 1. HELPERS + STATE
         // ==========================================
-        function formatDateISO(date) {
-            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        function defaultSettings() {
+            return { org_name: 'ກະຊວງເຕັກໂນໂລຊີ ແລະ ການສື່ສານ', org_subtitle: 'Ministry of Technology and Communication',
+                     open_hour: 8, close_hour: 17, work_days: [1, 2, 3, 4, 5], timezone: 'Asia/Vientiane' };
         }
-        function isWeekend(date) { const d = date.getDay(); return d === 0 || d === 6; }
-        function firstWorkday(from) { const d = new Date(from); while (isWeekend(d)) d.setDate(d.getDate() + 1); return d; }
-        function addDays(date, n) { const d = new Date(date); d.setDate(d.getDate() + n); return d; }
+        function pad(n) { return String(n).padStart(2, '0'); }
+        function formatDateISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+        function isoDow(d) { const x = d.getDay(); return x === 0 ? 7 : x; }
+        function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+        function escapeHTML(s) {
+            return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+        function formatLaoDate(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return `${LAO_DAYS_FULL[new Date(y, m - 1, d).getDay()]}, ທີ ${d} ${LAO_MONTHS[m - 1]} ${y}`;
+        }
+        function getStatus(b) { return STATUS[b.status] ? b.status : 'pending'; }
 
-        const startDate = firstWorkday(new Date());
         let state = {
-            selectedRoomId: 'room3',
-            selectedDateStr: formatDateISO(startDate),
-            calendarYear: startDate.getFullYear(),
-            calendarMonth: startDate.getMonth(),
+            settings: defaultSettings(),
+            rooms: [],
+            selectedRoomId: null,
+            selectedDateStr: formatDateISO(new Date()),
+            calendarYear: new Date().getFullYear(),
+            calendarMonth: new Date().getMonth(),
             selectedSlots: [],
-            taken: [],          // public: [{roomId, date, slot, status}] (no personal data)
-            adminBookings: [],  // admin only: full booking records
+            taken: [],
+            myBookings: [],
+            adminBookings: [],
             adminWeekOffset: 0,
+            adminTab: 'bookings',
+            view: 'booking',
+            returnView: 'booking',
+            authMode: 'login',
+            user: null,          // { id, email }
+            profile: {},         // { fullName, phone }
             isAdmin: false
         };
 
-        function formatLaoDate(dateStr) {
-            const [y, m, d] = dateStr.split('-').map(Number);
-            const dt = new Date(y, m - 1, d);
-            return `${LAO_DAYS_FULL[dt.getDay()]}, ທີ ${d} ${LAO_MONTHS[m - 1]} ${y}`;
+        function slotList() {
+            const out = [];
+            for (let h = state.settings.open_hour; h < state.settings.close_hour; h++) out.push({ id: `${pad(h)}:00-${pad(h + 1)}:00`, label: `${pad(h)}:00 - ${pad(h + 1)}:00` });
+            return out;
         }
-        function getStatus(b) { return b.status === 'approved' ? 'approved' : 'pending'; }
-        function escapeHTML(str) {
-            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        function isWorkday(d) { return state.settings.work_days.includes(isoDow(d)); }
+        function firstWorkday(from) { let d = new Date(from); for (let i = 0; i < 14 && !isWorkday(d); i++) d = addDays(d, 1); return d; }
+        function describeWorkdays() {
+            const days = [...state.settings.work_days].sort((a, b) => a - b);
+            const contiguous = days.every((v, i) => i === 0 || v === days[i - 1] + 1);
+            if (days.length > 1 && contiguous) return `ວັນ${ISO_DAY_NAMES[days[0]]} - ວັນ${ISO_DAY_NAMES[days[days.length - 1]]}`;
+            return days.map(d => `ວັນ${ISO_DAY_NAMES[d]}`).join(', ');
         }
+        function activeRooms() { return state.rooms.filter(r => r.isActive); }
+        function currentRoom() { return state.rooms.find(r => r.id === state.selectedRoomId && r.isActive) || null; }
+        function roomName(id) { const r = state.rooms.find(x => x.id === id); return r ? r.name : 'ຫ້ອງ (ປິດໃຊ້ງານແລ້ວ)'; }
 
         // ==========================================
-        // 3. DATA LAYER  (Supabase, or in-memory demo mode if not configured)
+        // 2. DATA LAYER (Supabase, or in-memory demo mode when not configured)
         // ==========================================
-        const demo = { bookings: [] };
+        const demo = { settings: defaultSettings(), rooms: [], bookings: [], users: [], session: null };
         function seedDemo() {
-            const t = formatDateISO(startDate);
-            const n = formatDateISO(firstWorkday(addDays(startDate, 1)));
-            demo.bookings = [
-                { id: 'd1', roomId: 'room1', date: t, slots: ['09:00-10:00', '10:00-11:00'], bookerName: 'ທ່ານ ບຸນມີ ໄຊຍະວົງ', bookerPhone: '020 5566 7788', attendees: 10, topic: 'ປະຊຸມຜ່ານແຜນງານປະຈຳອາທິດ', status: 'approved' },
-                { id: 'd2', roomId: 'room2', date: t, slots: ['13:00-14:00', '14:00-15:00'], bookerName: 'ທ່ານ ນາງ ແກ້ວຕາ ພົມມະຈັນ', bookerPhone: '020 9988 1122', attendees: 5, topic: 'ຝຶກອົບຮົມລະບົບຄວາມປອດໄພໄຊເບີ', status: 'pending' },
-                { id: 'd3', roomId: 'room3', date: n, slots: ['08:00-09:00', '09:00-10:00'], bookerName: 'ທ່ານ ວິໄລພອນ ແກ້ວມະນີ', bookerPhone: '020 2233 4455', attendees: 8, topic: 'ປຶກສາຫາລືໂຄງການລັດຖະບານດິຈິຕອນ', status: 'pending' }
+            demo.settings = { ...defaultSettings(), org_name: 'ໂໝດທົດລອງ (Demo)', org_subtitle: '' };
+            demo.rooms = [
+                { id: 'room3', name: 'ຫ້ອງປະຊຸມຊັ້ນ 2', max_people: 12, is_active: true, sort_order: 1 },
+                { id: 'room1', name: 'ຫ້ອງປະຊຸມຊັ້ນ 3', max_people: 12, is_active: true, sort_order: 2 },
+                { id: 'room2', name: 'ຫ້ອງປະຊຸມຊັ້ນ 5', max_people: 6, is_active: true, sort_order: 3 }
             ];
+            demo.users = [{ id: 'u_admin', email: 'admin@demo.test', password: 'admin123', fullName: 'Demo Admin', phone: '020 000 0000', isAdmin: true }];
+            const t = formatDateISO(firstWorkday(new Date()));
+            demo.bookings = [{ id: 'd1', userId: 'u_x', roomId: 'room1', date: t, slots: ['09:00-10:00', '10:00-11:00'], bookerName: 'ທ່ານ ບຸນມີ', bookerPhone: '020 5566 7788', bookerEmail: 'boun@example.com', attendees: 10, topic: 'ປະຊຸມແຜນງານ', status: 'approved' }];
         }
-
-        function mapRow(r) {
-            return { id: r.id, roomId: r.room_id, date: r.booking_date, slots: r.slots || [], bookerName: r.booker_name,
-                     bookerPhone: r.booker_phone, attendees: r.attendees, topic: r.topic, status: r.status };
+        function mapRoom(r) { return { id: r.id, name: r.name, maxPeople: r.max_people, isActive: r.is_active !== false, sortOrder: r.sort_order || 0 }; }
+        function mapBooking(r) {
+            return { id: r.id, userId: r.user_id, roomId: r.room_id, date: r.booking_date, slots: r.slots || [], bookerName: r.booker_name, bookerPhone: r.booker_phone,
+                     bookerEmail: r.booker_email, attendees: r.attendees, topic: r.topic, status: r.status, decisionReason: r.decision_reason };
         }
 
         const api = {
-            // PUBLIC: which slots are taken (no names / phones)
+            async loadSettings() {
+                if (!CONFIGURED) return { ...demo.settings };
+                const { data, error } = await sb.from('settings').select('*').eq('id', 1).maybeSingle();
+                if (error) throw error;
+                return { ...defaultSettings(), ...(data || {}) };
+            },
+            async loadRooms() {
+                if (!CONFIGURED) return demo.rooms.map(mapRoom).sort((a, b) => a.sortOrder - b.sortOrder);
+                const { data, error } = await sb.from('rooms').select('*').order('sort_order').order('name');
+                if (error) throw error;
+                return data.map(mapRoom);
+            },
             async loadTaken() {
-                if (!CONFIGURED) {
-                    return demo.bookings.flatMap(b => b.slots.map(s => ({ roomId: b.roomId, date: b.date, slot: s, status: b.status })));
-                }
-                const { data, error } = await sb.rpc('get_taken_slots', {
-                    p_from: formatDateISO(new Date()), p_to: formatDateISO(addDays(new Date(), 180))
-                });
+                if (!CONFIGURED) return demo.bookings.filter(b => b.status === 'pending' || b.status === 'approved')
+                    .flatMap(b => b.slots.map(s => ({ roomId: b.roomId, date: b.date, slot: s, status: b.status })));
+                const { data, error } = await sb.rpc('get_taken_slots', { p_from: formatDateISO(new Date()), p_to: formatDateISO(addDays(new Date(), 180)) });
                 if (error) throw error;
                 return data.map(r => ({ roomId: r.room_id, date: r.slot_date, slot: r.slot, status: r.status }));
             },
-            // PUBLIC: create a booking (always starts as pending; checked again inside the database)
-            async create(b) {
+            // ---- accounts ----
+            async getSessionUser() {
+                if (!CONFIGURED) return demo.session ? { ...demo.session } : null;
+                const { data: { session } } = await sb.auth.getSession();
+                return session ? { id: session.user.id, email: session.user.email } : null;
+            },
+            async signUp(email, password, fullName, phone) {
                 if (!CONFIGURED) {
-                    const clash = demo.bookings.some(x => x.roomId === b.roomId && x.date === b.date && x.slots.some(s => b.slots.includes(s)));
-                    if (clash) throw new Error('SLOT_TAKEN');
-                    demo.bookings.push({ ...b, id: 'd' + Date.now(), status: 'pending' });
+                    if (demo.users.some(u => u.email === email)) throw new Error('User already registered');
+                    const u = { id: 'u_' + Date.now(), email, password, fullName, phone, isAdmin: false };
+                    demo.users.push(u); demo.session = { id: u.id, email };
+                    return { needsConfirm: false };
+                }
+                const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: fullName, phone } } });
+                if (error) throw error;
+                return { needsConfirm: !data.session };
+            },
+            async signIn(email, password) {
+                if (!CONFIGURED) {
+                    const u = demo.users.find(x => x.email === email && x.password === password);
+                    if (!u) throw new Error('Invalid login credentials');
+                    demo.session = { id: u.id, email: u.email };
                     return;
                 }
-                const { error } = await sb.rpc('create_booking', {
-                    p_room_id: b.roomId, p_date: b.date, p_slots: b.slots, p_name: b.bookerName,
-                    p_phone: b.bookerPhone, p_attendees: b.attendees, p_topic: b.topic
-                });
+                const { error } = await sb.auth.signInWithPassword({ email, password });
                 if (error) throw error;
             },
-            // ADMIN ONLY
+            async signOut() { if (!CONFIGURED) { demo.session = null; return; } if (sb) await sb.auth.signOut(); },
+            async loadProfile(uid) {
+                if (!CONFIGURED) { const u = demo.users.find(x => x.id === uid); return u ? { fullName: u.fullName, phone: u.phone } : {}; }
+                const { data } = await sb.from('profiles').select('full_name, phone').eq('id', uid).maybeSingle();
+                return data ? { fullName: data.full_name, phone: data.phone } : {};
+            },
+            async isAdmin(uid) {
+                if (!CONFIGURED) { const u = demo.users.find(x => x.id === uid); return !!(u && u.isAdmin); }
+                const { data } = await sb.rpc('is_admin');
+                return data === true;
+            },
+            // ---- bookings ----
+            async create(b) {
+                if (!CONFIGURED) {
+                    const clash = demo.bookings.some(x => (x.status === 'pending' || x.status === 'approved') && x.roomId === b.roomId && x.date === b.date && x.slots.some(s => b.slots.includes(s)));
+                    if (clash) throw new Error('SLOT_TAKEN');
+                    demo.bookings.push({ ...b, id: 'd' + Date.now(), userId: demo.session.id, bookerEmail: demo.session.email, status: 'pending' });
+                    return;
+                }
+                const { error } = await sb.rpc('create_booking', { p_room_id: b.roomId, p_date: b.date, p_slots: b.slots, p_name: b.bookerName, p_phone: b.bookerPhone, p_attendees: b.attendees, p_topic: b.topic });
+                if (error) throw error;
+            },
+            async loadMine(uid) {
+                if (!CONFIGURED) return demo.bookings.filter(b => b.userId === uid).map(b => ({ ...b }));
+                const { data, error } = await sb.from('bookings').select('*').eq('user_id', uid).order('booking_date', { ascending: false });
+                if (error) throw error;
+                return data.map(mapBooking);
+            },
+            async cancelMine(id) {
+                if (!CONFIGURED) { const b = demo.bookings.find(x => x.id === id && x.userId === demo.session.id && x.status === 'pending'); if (!b) throw new Error('CANNOT_CANCEL'); b.status = 'cancelled'; return; }
+                const { error } = await sb.rpc('cancel_my_booking', { p_id: id });
+                if (error) throw error;
+            },
             async loadAdmin() {
                 if (!CONFIGURED) return demo.bookings.map(b => ({ ...b }));
                 const { data, error } = await sb.from('bookings').select('*').order('booking_date', { ascending: false });
                 if (error) throw error;
-                return data.map(mapRow);
+                return data.map(mapBooking);
             },
-            async approve(id) {
-                if (!CONFIGURED) { const b = demo.bookings.find(x => x.id === id); if (b) b.status = 'approved'; return; }
-                const { data, error } = await sb.from('bookings').update({ status: 'approved' }).eq('id', id).select();
+            async decide(id, decision, reason) {
+                if (!CONFIGURED) {
+                    const b = demo.bookings.find(x => x.id === id);
+                    if (!b) throw new Error('NOT_FOUND');
+                    b.status = decision; b.decisionReason = decision === 'rejected' ? reason : null;
+                    return;
+                }
+                const { error } = await sb.rpc('decide_booking', { p_id: id, p_decision: decision, p_reason: reason || null });
                 if (error) throw error;
-                if (!data || data.length === 0) throw new Error('NOT_ALLOWED');
             },
             async remove(id) {
                 if (!CONFIGURED) { demo.bookings = demo.bookings.filter(x => x.id !== id); return; }
@@ -454,79 +548,196 @@
                 if (error) throw error;
                 if (!data || data.length === 0) throw new Error('NOT_ALLOWED');
             },
-            async login(username, password) {
-                if (!CONFIGURED) { return username === 'admin' && password === 'admin123'; } // demo mode only
-                const email = username.includes('@') ? username : `${username}@${CONFIG.ADMIN_EMAIL_DOMAIN}`;
-                const { error } = await sb.auth.signInWithPassword({ email, password });
-                if (error) return false;
-                const { data } = await sb.rpc('is_admin');
-                if (data !== true) { await sb.auth.signOut(); return false; }
-                return true;
+            // ---- admin: rooms + settings ----
+            async saveRoom(room) {
+                if (!CONFIGURED) {
+                    const row = { id: room.id || 'r_' + Date.now(), name: room.name, max_people: room.maxPeople, is_active: room.isActive, sort_order: room.sortOrder };
+                    const i = demo.rooms.findIndex(r => r.id === row.id);
+                    if (i >= 0) demo.rooms[i] = row; else demo.rooms.push(row);
+                    return;
+                }
+                const row = { name: room.name, max_people: room.maxPeople, is_active: room.isActive, sort_order: room.sortOrder };
+                const q = room.id ? sb.from('rooms').update(row).eq('id', room.id) : sb.from('rooms').insert(row);
+                const { data, error } = await q.select();
+                if (error) throw error;
+                if (!data || data.length === 0) throw new Error('NOT_ALLOWED');
             },
-            async logout() { if (CONFIGURED && sb) await sb.auth.signOut(); }
+            async saveSettings(s) {
+                if (!CONFIGURED) { demo.settings = { ...demo.settings, ...s }; return; }
+                const { data, error } = await sb.from('settings').update(s).eq('id', 1).select();
+                if (error) throw error;
+                if (!data || data.length === 0) throw new Error('NOT_ALLOWED');
+            }
         };
 
-        async function refreshAll() {
+        function authErrorText(e) {
+            const m = String((e && e.message) || e);
+            if (/Invalid login credentials/i.test(m)) return 'ອີເມວ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ';
+            if (/already registered|already been registered/i.test(m)) return 'ອີເມວນີ້ມີບັນຊີແລ້ວ — ກະລຸນາເຂົ້າສູ່ລະບົບ';
+            if (/not confirmed/i.test(m)) return 'ອີເມວຍັງບໍ່ໄດ້ຢືນຢັນ (ຜູ້ດູແລຕ້ອງປິດ "Confirm email" ໃນ Supabase)';
+            if (/rate limit|too many|security purposes/i.test(m)) return 'ພະຍາຍາມຫຼາຍເກີນໄປ ກະລຸນາລໍຖ້າສັກຄູ່ ແລ້ວລອງໃໝ່';
+            if (/password/i.test(m)) return 'ລະຫັດຜ່ານສັ້ນ ຫຼື ບໍ່ຖືກຕ້ອງ (ຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ)';
+            if (/signups? (are )?(not allowed|disabled)/i.test(m)) return 'ລະບົບປິດການສະໝັກ — ກະລຸນາຕິດຕໍ່ຜູ້ດູແລ';
+            return 'ເກີດຂໍ້ຜິດພາດ ກະລຸນາລອງໃໝ່';
+        }
+
+        // ==========================================
+        // 3. LOADING / REFRESH
+        // ==========================================
+        async function loadConfigData() {
+            state.settings = await api.loadSettings();
+            state.rooms = await api.loadRooms();
+            const act = activeRooms();
+            if (!act.find(r => r.id === state.selectedRoomId)) { state.selectedRoomId = act.length ? act[0].id : null; state.selectedSlots = []; }
+            const sel = new Date(state.selectedDateStr + 'T00:00:00');
+            if (isNaN(sel) || !isWorkday(sel) || state.selectedDateStr < formatDateISO(new Date())) {
+                const d = firstWorkday(new Date());
+                state.selectedDateStr = formatDateISO(d); state.calendarYear = d.getFullYear(); state.calendarMonth = d.getMonth();
+            }
+        }
+
+        let tick = 0;
+        async function refreshAll(withConfig) {
             try {
+                if (withConfig) await loadConfigData();
                 state.taken = await api.loadTaken();
+                if (state.user) state.myBookings = await api.loadMine(state.user.id);
                 if (state.isAdmin) state.adminBookings = await api.loadAdmin();
                 setBanner(null);
                 cleanConflictingSelectedSlots();
                 renderAll();
-            } catch (e) {
-                console.error(e);
-                setBanner('error');
-            }
+            } catch (e) { console.error(e); setBanner('error'); }
+        }
+
+        async function onSignedIn(user) {
+            state.user = user;
+            state.profile = await api.loadProfile(user.id);
+            state.isAdmin = await api.isAdmin(user.id);
+            prefillBookingForm();
+        }
+        function onSignedOut() {
+            state.user = null; state.profile = {}; state.isAdmin = false; state.myBookings = []; state.adminBookings = [];
+            if (state.view === 'mine' || state.view === 'admin') state.view = 'booking';
+        }
+        function prefillBookingForm() {
+            const set = (id, v) => { const el = document.getElementById(id); if (el && !el.value) el.value = v || ''; };
+            set('bookerName', state.profile.fullName); set('bookerPhone', state.profile.phone);
+            if (state.user) document.getElementById('bookerEmail').value = state.user.email || '';
         }
 
         function setBanner(kind) {
             const el = document.getElementById('statusBanner');
             if (kind === 'demo') {
                 el.className = 'mb-4 text-xs rounded-xl px-4 py-2.5 bg-amber-50 border border-amber-200 text-amber-700';
-                el.innerHTML = '<i class="fa-solid fa-flask mr-1.5"></i>ໂໝດທົດລອງ: ຍັງບໍ່ໄດ້ເຊື່ອມ Supabase — ຂໍ້ມູນຈະຫາຍເມື່ອ refresh. (ທົດລອງ admin / admin123)';
+                el.innerHTML = '<i class="fa-solid fa-flask mr-1.5"></i>ໂໝດທົດລອງ: ຍັງບໍ່ໄດ້ເຊື່ອມ Supabase — ຂໍ້ມູນຈະຫາຍເມື່ອ refresh. ທົດລອງ admin: admin@demo.test / admin123 (ຫຼື ສະໝັກໃໝ່ເປັນຜູ້ໃຊ້)';
             } else if (kind === 'error') {
                 el.className = 'mb-4 text-xs rounded-xl px-4 py-2.5 bg-rose-50 border border-rose-200 text-rose-700';
                 el.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i>ເຊື່ອມຕໍ່ຖານຂໍ້ມູນບໍ່ໄດ້ ກະລຸນາກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.';
-            } else {
-                el.className = 'hidden';
-            }
+            } else if (!CONFIGURED) { setBanner('demo'); }
+            else { el.className = 'hidden'; el.innerHTML = ''; }
         }
 
         // ==========================================
-        // 4. RENDERING (PUBLIC)
+        // 4. RENDER
         // ==========================================
         function renderAll() {
+            applySettingsToUI();
+            renderHeader();
+            applyView();
             renderRoomSelector();
             renderCalendar();
             renderTimeSlots();
             renderDailyRoomSchedule();
             updateBookingSummary();
             updateAttendeesHint();
-            renderAdminArea();
+            renderBookingFormState();
+            if (state.user) renderMyBookings();
+            if (state.isAdmin) renderAdminDashboard();
+        }
+
+        function applySettingsToUI() {
+            const s = state.settings;
+            document.getElementById('orgName').textContent = s.org_name;
+            document.title = `ລະບົບຈອງຫ້ອງປະຊຸມ - ${s.org_name}`;
+            document.getElementById('hoursChip').innerHTML = `<i class="fa-regular fa-clock text-blue-600 mr-1"></i>ເປີດບໍລິການ: ${pad(s.open_hour)}:00 - ${pad(s.close_hour)}:00`;
+            document.getElementById('footerOrg').textContent = `© ${s.org_name}${s.org_subtitle ? ' (' + s.org_subtitle + ')' : ''}`;
+            document.getElementById('footerHours').textContent = `ເວລາໃຫ້ບໍລິການ: ${describeWorkdays()} (${pad(s.open_hour)}:00 - ${pad(s.close_hour)}:00 ໂມງ)`;
+            document.getElementById('workdaysNote').textContent = `* ເປີດໃຫ້ຈອງສະເພາະ ${describeWorkdays()}`;
+        }
+
+        function renderHeader() {
+            const on = 'bg-blue-600 text-white shadow-sm', off = 'text-slate-600 hover:text-slate-900';
+            const base = 'flex-1 sm:flex-initial px-3 py-2 rounded-lg text-sm font-semibold cursor-pointer ';
+            const tabs = { booking: 'tabBooking', mine: 'tabMine', admin: 'tabAdmin' };
+            Object.entries(tabs).forEach(([v, id]) => {
+                const el = document.getElementById(id);
+                el.className = base + (state.view === v ? on : off) + ((v === 'mine' && !state.user) || (v === 'admin' && !state.isAdmin) ? ' hidden' : '');
+            });
+            const pending = state.myBookings.filter(b => getStatus(b) === 'pending').length;
+            document.getElementById('tabMine').innerHTML = `<i class="fa-solid fa-list-check mr-1.5"></i>ການຈອງຂອງຂ້ອຍ${pending ? ` <span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px]">${pending}</span>` : ''}`;
+
+            const area = document.getElementById('authArea');
+            if (state.user) {
+                const name = state.profile.fullName || state.user.email;
+                area.innerHTML = `
+                    <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs min-w-0">
+                        <i class="fa-solid fa-circle-user text-blue-600 text-base"></i>
+                        <div class="min-w-0"><div class="font-semibold text-slate-900 truncate max-w-[150px]">${escapeHTML(name)}</div>${state.isAdmin ? '<div class="text-[10px] text-emerald-600 font-semibold">ຜູ້ດູແລລະບົບ</div>' : ''}</div>
+                    </div>
+                    <button onclick="handleLogout()" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer whitespace-nowrap"><i class="fa-solid fa-right-from-bracket mr-1"></i>ອອກຈາກລະບົບ</button>`;
+            } else {
+                area.innerHTML = `
+                    <button onclick="openAuth('login')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer whitespace-nowrap"><i class="fa-solid fa-right-to-bracket mr-1"></i>ເຂົ້າສູ່ລະບົບ</button>
+                    <button onclick="openAuth('signup')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-blue-300 text-blue-700 text-xs font-bold cursor-pointer whitespace-nowrap"><i class="fa-solid fa-user-plus mr-1"></i>ສະໝັກ</button>`;
+            }
+        }
+
+        function applyView() {
+            ['booking', 'auth', 'mine', 'admin'].forEach(v => document.getElementById(v + 'View').classList.toggle('hidden', state.view !== v));
+            if (state.view === 'auth') {
+                const login = state.authMode === 'login';
+                document.getElementById('loginForm').classList.toggle('hidden', !login);
+                document.getElementById('signupForm').classList.toggle('hidden', login);
+                const on = 'flex-1 py-2 rounded-lg text-sm font-semibold cursor-pointer bg-white shadow-sm text-blue-700', off = 'flex-1 py-2 rounded-lg text-sm font-semibold cursor-pointer text-slate-600';
+                document.getElementById('authTabLogin').className = login ? on : off;
+                document.getElementById('authTabSignup').className = login ? off : on;
+            }
+            if (state.view === 'admin') {
+                ['bookings', 'rooms', 'settings'].forEach(t => {
+                    document.getElementById('adminTab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== state.adminTab);
+                    document.getElementById('at' + t[0].toUpperCase() + t.slice(1)).className = 'px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer ' + (t === state.adminTab ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100');
+                });
+            }
+        }
+
+        function renderBookingFormState() {
+            document.getElementById('loginPrompt').classList.toggle('hidden', !!state.user);
+            document.getElementById('bookingForm').classList.toggle('hidden', !state.user);
         }
 
         function takenFor(roomId, dateStr) { return state.taken.filter(t => t.roomId === roomId && t.date === dateStr); }
 
         function renderRoomSelector() {
-            document.getElementById('roomSelectorGrid').innerHTML = ROOMS.map(room => {
+            const rooms = activeRooms();
+            const grid = document.getElementById('roomSelectorGrid');
+            if (rooms.length === 0) {
+                grid.innerHTML = `<div class="sm:col-span-3 text-sm text-slate-500 italic p-4 bg-slate-50 rounded-xl border border-slate-200">ຍັງບໍ່ມີຫ້ອງປະຊຸມ — ຜູ້ດູແລລະບົບຕ້ອງເພີ່ມຫ້ອງກ່ອນ.</div>`;
+                return;
+            }
+            const total = slotList().length;
+            grid.innerHTML = rooms.map((room, i) => {
                 const sel = state.selectedRoomId === room.id;
-                const free = TIME_SLOTS.length - takenFor(room.id, state.selectedDateStr).length;
+                const free = total - takenFor(room.id, state.selectedDateStr).length;
                 return `
-                    <button type="button" onclick="selectRoom('${room.id}')"
+                    <button type="button" onclick="selectRoom('${escapeHTML(room.id)}')"
                         class="text-left p-4 rounded-xl border transition-all flex flex-col justify-between cursor-pointer ${sel ? 'bg-blue-50/70 border-blue-600 blue-shadow ring-1 ring-blue-600' : 'bg-white border-slate-200 hover:border-blue-400'}">
                         <div class="flex items-start justify-between gap-2">
-                            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-lg ${sel ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'}">
-                                <i class="fa-solid ${room.icon}"></i>
-                            </div>
-                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${free > 0 ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
-                                ວ່າງ ${free}/${TIME_SLOTS.length} ຊມ.
-                            </span>
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-lg ${sel ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'}"><i class="fa-solid ${ROOM_ICONS[i % ROOM_ICONS.length]}"></i></div>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${free > 0 ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">ວ່າງ ${free}/${total} ຊມ.</span>
                         </div>
                         <div class="mt-3">
-                            <div class="font-bold text-sm sm:text-base ${sel ? 'text-blue-900' : 'text-slate-800'}">${room.name}</div>
-                            <div class="text-xs text-slate-600 mt-1 flex items-center gap-1.5">
-                                <i class="fa-solid fa-user-group text-blue-600"></i>ຮອງຮັບສູງສຸດ <strong>${room.maxPeople}</strong> ທ່ານ
-                            </div>
+                            <div class="font-bold text-sm sm:text-base ${sel ? 'text-blue-900' : 'text-slate-800'}">${escapeHTML(room.name)}</div>
+                            <div class="text-xs text-slate-600 mt-1 flex items-center gap-1.5"><i class="fa-solid fa-user-group text-blue-600"></i>ຮອງຮັບສູງສຸດ <strong>${room.maxPeople}</strong> ທ່ານ</div>
                         </div>
                     </button>`;
             }).join('');
@@ -539,128 +750,190 @@
             const todayStr = formatDateISO(new Date());
             let html = '';
             for (let i = 0; i < firstDay; i++) html += '<div class="h-10"></div>';
-
             for (let day = 1; day <= daysInMonth; day++) {
                 const dateObj = new Date(state.calendarYear, state.calendarMonth, day);
                 const dateStr = formatDateISO(dateObj);
-                const isSel = dateStr === state.selectedDateStr;
-                const isToday = dateStr === todayStr;
-                const disabled = dateStr < todayStr || isWeekend(dateObj);
-                const has = state.taken.some(t => t.roomId === state.selectedRoomId && t.date === dateStr);
-
-                if (disabled) {
+                const isSel = dateStr === state.selectedDateStr, isToday = dateStr === todayStr;
+                if (dateStr < todayStr || !isWorkday(dateObj)) {
                     html += `<button type="button" disabled class="h-10 rounded-xl text-xs sm:text-sm text-slate-300 cursor-not-allowed">${day}</button>`;
                     continue;
                 }
+                const has = state.taken.some(t => t.roomId === state.selectedRoomId && t.date === dateStr);
                 html += `
                     <button type="button" onclick="selectDate('${dateStr}')"
                         class="relative h-10 rounded-xl text-xs sm:text-sm font-semibold flex flex-col items-center justify-center transition cursor-pointer ${
                             isSel ? 'bg-blue-600 text-white font-bold shadow-sm scale-105'
                             : isToday ? 'bg-blue-50 text-blue-700 border border-blue-400'
                             : 'bg-white border border-slate-200 text-slate-700 hover:bg-blue-50 hover:border-blue-300'}">
-                        <span>${day}</span>
-                        ${has ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-white' : 'bg-blue-600'} absolute bottom-1"></span>` : ''}
+                        <span>${day}</span>${has ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-white' : 'bg-blue-600'} absolute bottom-1"></span>` : ''}
                     </button>`;
             }
             document.getElementById('calendarDaysGrid').innerHTML = html;
             document.getElementById('selectedDateDisplay').textContent = formatLaoDate(state.selectedDateStr);
         }
 
-        function getBookedSlotsMap(roomId, dateStr) {
-            const map = {};
-            takenFor(roomId, dateStr).forEach(t => { map[t.slot] = t; });
-            return map;
-        }
+        function getBookedSlotsMap(roomId, dateStr) { const m = {}; takenFor(roomId, dateStr).forEach(t => { m[t.slot] = t; }); return m; }
 
         function renderTimeSlots() {
             const bookedMap = getBookedSlotsMap(state.selectedRoomId, state.selectedDateStr);
-            document.getElementById('timeSlotsGrid').innerHTML = TIME_SLOTS.map(slot => {
+            document.getElementById('timeSlotsGrid').innerHTML = slotList().map(slot => {
                 const info = bookedMap[slot.id];
                 const selected = state.selectedSlots.includes(slot.id);
-
                 if (info) {
                     const approved = getStatus(info) === 'approved';
                     return `
-                        <button type="button" disabled
-                            class="p-3 rounded-xl border flex flex-col items-center justify-center cursor-not-allowed ${approved ? 'bg-rose-50 border-rose-200 text-rose-500' : 'bg-amber-50 border-amber-300 text-amber-600'}">
+                        <button type="button" disabled class="p-3 rounded-xl border flex flex-col items-center justify-center cursor-not-allowed ${approved ? 'bg-rose-50 border-rose-200 text-rose-500' : 'bg-amber-50 border-amber-300 text-amber-600'}">
                             <span class="text-xs sm:text-sm font-bold line-through">${slot.label}</span>
-                            <span class="text-[11px] mt-0.5 flex items-center gap-1 font-medium">
-                                <i class="fa-solid ${approved ? 'fa-lock' : 'fa-hourglass-half'} text-[10px]"></i>${approved ? 'ຈອງແລ້ວ' : 'ລໍຖ້າອະນຸມັດ'}
-                            </span>
+                            <span class="text-[11px] mt-0.5 flex items-center gap-1 font-medium"><i class="fa-solid ${approved ? 'fa-lock' : 'fa-hourglass-half'} text-[10px]"></i>${approved ? 'ຈອງແລ້ວ' : 'ລໍຖ້າອະນຸມັດ'}</span>
                         </button>`;
                 }
                 return `
                     <button type="button" onclick="toggleTimeSlot('${slot.id}')"
                         class="p-3 rounded-xl border transition flex flex-col items-center justify-center cursor-pointer ${selected ? 'bg-blue-600 border-blue-600 text-white font-bold blue-shadow' : 'bg-white border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 text-slate-800'}">
                         <span class="text-xs sm:text-sm font-bold">${slot.label}</span>
-                        <span class="text-[11px] mt-0.5 ${selected ? 'text-blue-100 font-semibold' : 'text-blue-600 font-medium'}">
-                            ${selected ? '<i class="fa-solid fa-check mr-1"></i>ເລືອກແລ້ວ' : 'ວ່າງ'}
-                        </span>
+                        <span class="text-[11px] mt-0.5 ${selected ? 'text-blue-100 font-semibold' : 'text-blue-600 font-medium'}">${selected ? '<i class="fa-solid fa-check mr-1"></i>ເລືອກແລ້ວ' : 'ວ່າງ'}</span>
                     </button>`;
             }).join('');
         }
 
-        // Public list: times + status only. No names or phone numbers.
         function renderDailyRoomSchedule() {
             const container = document.getElementById('dailyRoomSchedule');
             const list = takenFor(state.selectedRoomId, state.selectedDateStr).sort((a, b) => a.slot.localeCompare(b.slot));
-            if (list.length === 0) {
-                container.innerHTML = `<div class="text-xs text-slate-500 italic py-2 px-3 rounded-lg bg-slate-50 border border-slate-200">ຫ້ອງວ່າງໝົດມື້</div>`;
-                return;
-            }
+            if (list.length === 0) { container.innerHTML = `<div class="text-xs text-slate-500 italic py-2 px-3 rounded-lg bg-slate-50 border border-slate-200">ຫ້ອງວ່າງໝົດມື້</div>`; return; }
             container.innerHTML = list.map(t => {
                 const approved = getStatus(t) === 'approved';
-                return `
-                    <div class="flex items-center justify-between text-xs bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg">
-                        <span class="px-2 py-0.5 rounded font-semibold ${approved ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'}">${t.slot.replace('-', ' - ')}</span>
-                        <span class="${approved ? 'text-rose-600' : 'text-amber-600'} font-medium">${approved ? 'ຈອງແລ້ວ' : 'ລໍຖ້າອະນຸມັດ'}</span>
-                    </div>`;
+                return `<div class="flex items-center justify-between text-xs bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg">
+                    <span class="px-2 py-0.5 rounded font-semibold ${approved ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'}">${t.slot.replace('-', ' - ')}</span>
+                    <span class="${approved ? 'text-rose-600' : 'text-amber-600'} font-medium">${approved ? 'ຈອງແລ້ວ' : 'ລໍຖ້າອະນຸມັດ'}</span></div>`;
             }).join('');
         }
 
         function formatSlotsRange(slots) {
             if (!slots || slots.length === 0) return '';
-            const sorted = [...slots].sort();
-            return `${sorted[0].split('-')[0]} - ${sorted[sorted.length - 1].split('-')[1]} (${sorted.length} ຊມ.)`;
+            const s = [...slots].sort();
+            return `${s[0].split('-')[0]} - ${s[s.length - 1].split('-')[1]} (${s.length} ຊມ.)`;
         }
-
         function updateBookingSummary() {
             const el = document.getElementById('bookingSelectionSummary');
-            const room = ROOMS.find(r => r.id === state.selectedRoomId);
-            if (state.selectedSlots.length === 0) {
-                el.innerHTML = `<span class="text-amber-600"><i class="fa-solid fa-circle-info mr-1"></i>ກະລຸນາກົດເລືອກຊ່ວງເວລາຢ່າງໜ້ອຍ 1 ຊົ່ວໂມງ</span>`;
+            const room = currentRoom();
+            if (!room || state.selectedSlots.length === 0) { el.innerHTML = `<span class="text-amber-600"><i class="fa-solid fa-circle-info mr-1"></i>ກະລຸນາກົດເລືອກຊ່ວງເວລາຢ່າງໜ້ອຍ 1 ຊົ່ວໂມງ</span>`; return; }
+            el.innerHTML = `<span class="text-blue-600 font-bold">${escapeHTML(room.name)}</span> • <span>${formatLaoDate(state.selectedDateStr)}</span> • <span class="text-blue-600 underline">${formatSlotsRange(state.selectedSlots)}</span>`;
+        }
+        function updateAttendeesHint() {
+            const room = currentRoom();
+            document.getElementById('attendeesLimitHint').textContent = room ? `(ສູງສຸດ ${room.maxPeople} ທ່ານ)` : '';
+            if (room) document.getElementById('attendees').max = room.maxPeople;
+        }
+
+        // ---- my bookings ----
+        function renderMyBookings() {
+            const box = document.getElementById('myBookingsList');
+            const list = [...state.myBookings].sort((a, b) => b.date.localeCompare(a.date) || (b.slots[0] || '').localeCompare(a.slots[0] || ''));
+            if (list.length === 0) {
+                box.innerHTML = `<div class="card-glass rounded-2xl p-8 text-center text-sm text-slate-500"><i class="fa-regular fa-calendar text-3xl text-slate-300 mb-2 block"></i>ທ່ານຍັງບໍ່ມີການຈອງ</div>`;
                 return;
             }
-            el.innerHTML = `<span class="text-blue-600 font-bold">${room.shortName}</span> • <span>${formatLaoDate(state.selectedDateStr)}</span> • <span class="text-blue-600 underline">${formatSlotsRange(state.selectedSlots)}</span>`;
-        }
-
-        function updateAttendeesHint() {
-            const room = ROOMS.find(r => r.id === state.selectedRoomId);
-            document.getElementById('attendeesLimitHint').textContent = `(ສູງສຸດ ${room.maxPeople} ທ່ານ)`;
-            document.getElementById('attendees').max = room.maxPeople;
+            box.innerHTML = list.map(b => {
+                const st = STATUS[getStatus(b)];
+                const id = escapeHTML(b.id);
+                return `
+                <div class="card-glass rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="font-bold text-slate-900">${escapeHTML(roomName(b.roomId))}</span>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${st.cls}"><i class="fa-solid ${st.icon} mr-1"></i>${st.label}</span>
+                        </div>
+                        <div class="text-sm text-slate-700">${formatLaoDate(b.date)} • <span class="text-blue-700 font-semibold">${formatSlotsRange(b.slots)}</span></div>
+                        <div class="text-xs text-slate-500 mt-1">${escapeHTML(b.topic || '-')} • ${escapeHTML(b.attendees)} ທ່ານ</div>
+                        ${getStatus(b) === 'rejected' && b.decisionReason ? `<div class="mt-2 text-xs rounded-lg bg-rose-50 border border-rose-200 text-rose-700 px-3 py-2"><strong>ເຫດຜົນ:</strong> ${escapeHTML(b.decisionReason)}</div>` : ''}
+                        ${getStatus(b) === 'approved' ? `<div class="mt-2 text-xs text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i>ຫ້ອງຖືກຈອງໃຫ້ທ່ານແລ້ວ</div>` : ''}
+                    </div>
+                    ${getStatus(b) === 'pending' ? `<button onclick="cancelMyBooking('${id}')" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs font-semibold cursor-pointer shrink-0"><i class="fa-solid fa-ban mr-1"></i>ຍົກເລີກການຈອງ</button>` : ''}
+                </div>`;
+            }).join('');
         }
 
         // ==========================================
-        // 5. INTERACTION
+        // 5. NAVIGATION + AUTH ACTIONS
         // ==========================================
-        window.selectRoom = function (roomId) { state.selectedRoomId = roomId; state.selectedSlots = []; renderAll(); };
-        window.selectDate = function (dateStr) { state.selectedDateStr = dateStr; state.selectedSlots = []; renderAll(); };
+        window.switchView = function (view) {
+            if (view === 'admin' && !state.isAdmin) view = 'booking';
+            if (view === 'mine' && !state.user) { openAuth('login', 'mine'); return; }
+            state.view = view; renderAll();
+        };
+        window.openAuth = function (mode, returnView) {
+            state.returnView = returnView || (state.view === 'auth' ? state.returnView : state.view);
+            state.authMode = mode; state.view = 'auth'; renderAll();
+            ['loginError', 'signupError'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        };
+        window.setAuthMode = function (mode) { state.authMode = mode; applyView(); };
+
+        function showAuthError(id, text) { const el = document.getElementById(id); el.textContent = text; el.classList.remove('hidden'); }
+
+        window.handleLogin = async function (event) {
+            event.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            document.getElementById('loginError').classList.add('hidden');
+            btn.disabled = true;
+            try {
+                await api.signIn(document.getElementById('loginEmail').value.trim(), document.getElementById('loginPass').value);
+                const user = await api.getSessionUser();
+                await onSignedIn(user);
+                document.getElementById('loginPass').value = '';
+                state.view = state.isAdmin && state.returnView === 'booking' ? 'admin' : (state.returnView === 'auth' ? 'booking' : state.returnView);
+                await refreshAll(false);
+            } catch (e) { console.error(e); showAuthError('loginError', authErrorText(e)); }
+            finally { btn.disabled = false; }
+        };
+
+        window.handleSignup = async function (event) {
+            event.preventDefault();
+            const g = id => document.getElementById(id).value;
+            const btn = document.getElementById('signupBtn');
+            document.getElementById('signupError').classList.add('hidden');
+            if (g('suPass') !== g('suPass2')) { showAuthError('signupError', 'ລະຫັດຜ່ານສອງຊ່ອງບໍ່ຕົງກັນ'); return; }
+            btn.disabled = true;
+            try {
+                const res = await api.signUp(g('suEmail').trim().toLowerCase(), g('suPass'), g('suName').trim(), g('suPhone').trim());
+                if (res.needsConfirm) {
+                    showModal({ type: 'warning', title: 'ສະໝັກສຳເລັດ — ຕ້ອງຢືນຢັນອີເມວ', message: 'Supabase ຍັງເປີດ "Confirm email" ຢູ່. ຜູ້ດູແລຕ້ອງປິດໃນ Authentication › Providers › Email ຈຶ່ງຈະເຂົ້າໃຊ້ງານໄດ້ທັນທີ.' });
+                    return;
+                }
+                const user = await api.getSessionUser();
+                await onSignedIn(user);
+                ['suPass', 'suPass2'].forEach(id => { document.getElementById(id).value = ''; });
+                state.view = state.returnView === 'auth' ? 'booking' : state.returnView;
+                await refreshAll(false);
+                showModal({ type: 'success', title: 'ສະໝັກໃຊ້ງານສຳເລັດ', message: 'ຍິນດີຕ້ອນຮັບ! ທ່ານສາມາດຈອງຫ້ອງປະຊຸມ ແລະ ເບິ່ງສະຖານະໃນ "ການຈອງຂອງຂ້ອຍ".' });
+            } catch (e) { console.error(e); showAuthError('signupError', authErrorText(e)); }
+            finally { btn.disabled = false; }
+        };
+
+        window.handleLogout = async function () {
+            try { await api.signOut(); } catch (e) { console.error(e); }
+            onSignedOut();
+            ['bookerName', 'bookerPhone', 'bookerEmail', 'attendees', 'meetingTopic'].forEach(id => { document.getElementById(id).value = ''; });
+            await refreshAll(true);
+        };
+
+        // ==========================================
+        // 6. BOOKING + CANCEL
+        // ==========================================
+        window.selectRoom = function (id) { state.selectedRoomId = id; state.selectedSlots = []; renderAll(); };
+        window.selectDate = function (d) { state.selectedDateStr = d; state.selectedSlots = []; renderAll(); };
         window.changeMonth = function (delta) {
             state.calendarMonth += delta;
-            if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear++; }
-            else if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear--; }
+            if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear++; } else if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear--; }
             renderCalendar();
         };
         window.goToToday = function () {
             const d = firstWorkday(new Date());
-            state.calendarYear = d.getFullYear(); state.calendarMonth = d.getMonth();
-            state.selectedDateStr = formatDateISO(d); state.selectedSlots = [];
+            state.calendarYear = d.getFullYear(); state.calendarMonth = d.getMonth(); state.selectedDateStr = formatDateISO(d); state.selectedSlots = [];
             renderAll();
         };
         window.toggleTimeSlot = function (slotId) {
             const i = state.selectedSlots.indexOf(slotId);
-            if (i > -1) state.selectedSlots.splice(i, 1);
-            else { state.selectedSlots.push(slotId); state.selectedSlots.sort(); }
+            if (i > -1) state.selectedSlots.splice(i, 1); else { state.selectedSlots.push(slotId); state.selectedSlots.sort(); }
             renderTimeSlots(); updateBookingSummary();
         };
         function cleanConflictingSelectedSlots() {
@@ -668,297 +941,297 @@
             state.selectedSlots = state.selectedSlots.filter(s => !map[s]);
         }
 
-        // ==========================================
-        // 6. BOOKING SUBMIT
-        // ==========================================
         window.handleBookingSubmit = async function (event) {
             event.preventDefault();
-            const nameInput = document.getElementById('bookerName');
-            const phoneInput = document.getElementById('bookerPhone');
-            const attInput = document.getElementById('attendees');
-            const topicInput = document.getElementById('meetingTopic');
+            if (!state.user) { openAuth('login'); return; }
+            const f = id => document.getElementById(id);
+            const bookerName = f('bookerName').value.trim(), bookerPhone = f('bookerPhone').value.trim();
+            const attendees = parseInt(f('attendees').value, 10);
+            const topic = f('meetingTopic').value.trim() || 'ປະຊຸມທົ່ວໄປ';
+            const room = currentRoom();
 
-            const bookerName = nameInput.value.trim();
-            const bookerPhone = phoneInput.value.trim();
-            const attendees = parseInt(attInput.value, 10);
-            const topic = topicInput.value.trim() || 'ປະຊຸມທົ່ວໄປ';
-            const room = ROOMS.find(r => r.id === state.selectedRoomId);
-
-            if (state.selectedSlots.length === 0) {
-                showModal({ type: 'warning', title: 'ຍັງບໍ່ໄດ້ເລືອກເວລາ', message: 'ກະລຸນາເລືອກຊ່ວງເວລາຢ່າງໜ້ອຍ 1 ຊົ່ວໂມງ.' });
-                return;
-            }
-            if (!bookerName || !bookerPhone) {
-                showModal({ type: 'warning', title: 'ຂໍ້ມູນບໍ່ຄົບຖ້ວນ', message: 'ກະລຸນາປ້ອນ ຊື່-ນາມສະກຸນ ແລະ ເບີໂທລະສັບ.' });
-                return;
-            }
-            if (!Number.isInteger(attendees) || attendees < 1) {
-                showModal({ type: 'warning', title: 'ຈຳນວນຜູ້ເຂົ້າຮ່ວມບໍ່ຖືກຕ້ອງ', message: 'ກະລຸນາປ້ອນຈຳນວນຜູ້ເຂົ້າຮ່ວມຢ່າງໜ້ອຍ 1 ທ່ານ.' });
-                return;
-            }
+            if (!room) { showModal({ type: 'warning', title: 'ຍັງບໍ່ມີຫ້ອງ', message: 'ກະລຸນາເລືອກຫ້ອງປະຊຸມ.' }); return; }
+            if (state.selectedSlots.length === 0) { showModal({ type: 'warning', title: 'ຍັງບໍ່ໄດ້ເລືອກເວລາ', message: 'ກະລຸນາເລືອກຊ່ວງເວລາຢ່າງໜ້ອຍ 1 ຊົ່ວໂມງ.' }); return; }
+            if (!bookerName || bookerPhone.length < 5) { showModal({ type: 'warning', title: 'ຂໍ້ມູນບໍ່ຄົບຖ້ວນ', message: 'ກະລຸນາປ້ອນ ຊື່-ນາມສະກຸນ ແລະ ເບີໂທລະສັບ.' }); return; }
+            if (!Number.isInteger(attendees) || attendees < 1) { showModal({ type: 'warning', title: 'ຈຳນວນຜູ້ເຂົ້າຮ່ວມບໍ່ຖືກຕ້ອງ', message: 'ກະລຸນາປ້ອນຈຳນວນຢ່າງໜ້ອຍ 1 ທ່ານ.' }); return; }
             if (attendees > room.maxPeople) {
-                showModal({ type: 'error', title: 'ເກີນຈຳນວນທີ່ຫ້ອງຮອງຮັບ',
-                    message: `${room.name} ຮອງຮັບໄດ້ສູງສຸດ <strong>${room.maxPeople}</strong> ທ່ານ. ກະລຸນາຫຼຸດຈຳນວນຜູ້ເຂົ້າຮ່ວມ ຫຼື ເລືອກຫ້ອງອື່ນ.` });
+                showModal({ type: 'error', title: 'ເກີນຈຳນວນທີ່ຫ້ອງຮອງຮັບ', message: `${escapeHTML(room.name)} ຮອງຮັບໄດ້ສູງສຸດ <strong>${room.maxPeople}</strong> ທ່ານ. ກະລຸນາຫຼຸດຈຳນວນ ຫຼື ເລືອກຫ້ອງອື່ນ.` });
                 return;
             }
 
-            const booking = { roomId: state.selectedRoomId, date: state.selectedDateStr, slots: [...state.selectedSlots].sort(), bookerName, bookerPhone, attendees, topic };
-
-            const btn = document.getElementById('submitBookingBtn');
+            const booking = { roomId: room.id, date: state.selectedDateStr, slots: [...state.selectedSlots].sort(), bookerName, bookerPhone, attendees, topic };
+            const btn = f('submitBookingBtn');
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>ກຳລັງບັນທຶກ...</span>';
-
             try {
                 await api.create(booking);
                 state.selectedSlots = [];
-                nameInput.value = ''; phoneInput.value = ''; attInput.value = ''; topicInput.value = '';
-                await refreshAll();
-                showModal({
-                    type: 'success',
-                    title: 'ສົ່ງຄຳຂໍຈອງສຳເລັດ!',
-                    message: `ບັນທຶກຄຳຂໍຈອງ <strong>${room.shortName}</strong> ວັນທີ <strong>${formatLaoDate(booking.date)}</strong> ເວລາ <strong>${formatSlotsRange(booking.slots)}</strong> ຂອງທ່ານ <strong>${escapeHTML(bookerName)}</strong> ແລ້ວ.<br>ສະຖານະ: <strong class="text-amber-600">ລໍຖ້າຜູ້ດູແລລະບົບອະນຸມັດ</strong>`
-                });
+                f('attendees').value = ''; f('meetingTopic').value = '';
+                await refreshAll(false);
+                showModal({ type: 'success', title: 'ສົ່ງຄຳຂໍຈອງສຳເລັດ!',
+                    message: `ບັນທຶກຄຳຂໍຈອງ <strong>${escapeHTML(room.name)}</strong> ວັນທີ <strong>${formatLaoDate(booking.date)}</strong> ເວລາ <strong>${formatSlotsRange(booking.slots)}</strong> ແລ້ວ.<br>ສະຖານະ: <strong class="text-amber-600">ລໍຖ້າຜູ້ດູແລອະນຸມັດ</strong><br>ເບິ່ງສະຖານະໄດ້ທີ່ "ການຈອງຂອງຂ້ອຍ".` });
             } catch (err) {
                 console.error(err);
                 const msg = String((err && err.message) || err);
-                if (msg.includes('SLOT_TAKEN')) {
-                    await refreshAll();
-                    showModal({ type: 'error', title: 'ບໍ່ສາມາດຈອງຊ້ຳໄດ້!', message: 'ມີຜູ້ຈອງຊ່ວງເວລານີ້ກ່ອນແລ້ວ ກະລຸນາເລືອກເວລາໃໝ່.' });
-                } else if (msg.includes('OVER_CAPACITY')) {
-                    showModal({ type: 'error', title: 'ເກີນຈຳນວນທີ່ຫ້ອງຮອງຮັບ', message: `${room.name} ຮອງຮັບໄດ້ສູງສຸດ ${room.maxPeople} ທ່ານ.` });
-                } else if (msg.includes('INVALID_DATE')) {
-                    showModal({ type: 'error', title: 'ວັນທີບໍ່ຖືກຕ້ອງ', message: 'ຈອງໄດ້ສະເພາະວັນຈັນ - ວັນສຸກ ແລະ ບໍ່ແມ່ນວັນທີ່ຜ່ານມາແລ້ວ.' });
-                } else {
-                    showModal({ type: 'error', title: 'ເກີດຂໍ້ຜິດພາດ', message: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້ ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.' });
-                }
+                if (msg.includes('NOT_AUTHENTICATED') || /JWT|not authenticated/i.test(msg)) { onSignedOut(); await refreshAll(false); openAuth('login'); }
+                else if (msg.includes('SLOT_TAKEN')) { await refreshAll(false); showModal({ type: 'error', title: 'ບໍ່ສາມາດຈອງຊ້ຳໄດ້!', message: 'ມີຜູ້ຈອງຊ່ວງເວລານີ້ກ່ອນແລ້ວ ກະລຸນາເລືອກເວລາໃໝ່.' }); }
+                else if (msg.includes('OVER_CAPACITY')) showModal({ type: 'error', title: 'ເກີນຈຳນວນທີ່ຫ້ອງຮອງຮັບ', message: `${escapeHTML(room.name)} ຮອງຮັບໄດ້ສູງສຸດ ${room.maxPeople} ທ່ານ.` });
+                else if (msg.includes('INVALID_DATE')) showModal({ type: 'error', title: 'ວັນທີບໍ່ຖືກຕ້ອງ', message: `ຈອງໄດ້ສະເພາະ ${describeWorkdays()} ແລະ ບໍ່ແມ່ນວັນທີ່ຜ່ານມາແລ້ວ.` });
+                else if (msg.includes('TOO_MANY_PENDING')) showModal({ type: 'error', title: 'ມີຄຳຂໍທີ່ລໍຖ້າຫຼາຍເກີນໄປ', message: 'ທ່ານມີຄຳຂໍທີ່ລໍຖ້າອະນຸມັດຄົບ 10 ລາຍການ. ກະລຸນາລໍຖ້າ ຫຼື ຍົກເລີກບາງລາຍການກ່ອນ.' });
+                else if (msg.includes('INVALID_ROOM')) { await refreshAll(true); showModal({ type: 'error', title: 'ຫ້ອງນີ້ບໍ່ເປີດໃຫ້ຈອງແລ້ວ', message: 'ກະລຸນາເລືອກຫ້ອງອື່ນ.' }); }
+                else showModal({ type: 'error', title: 'ເກີດຂໍ້ຜິດພາດ', message: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້ ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.' });
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>ສົ່ງຄຳຂໍຈອງຫ້ອງ</span>';
             }
         };
 
+        window.cancelMyBooking = function (id) {
+            showModal({ type: 'confirm', title: 'ຍົກເລີກການຈອງ', confirmText: 'ຍົກເລີກການຈອງ', confirmClass: 'bg-rose-600 hover:bg-rose-700',
+                message: 'ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການຍົກເລີກຄຳຂໍຈອງນີ້? ຊ່ວງເວລານີ້ຈະກັບມາວ່າງໃຫ້ຜູ້ອື່ນ.',
+                onConfirm: async () => {
+                    try { await api.cancelMine(id); await refreshAll(false); showModal({ type: 'success', title: 'ຍົກເລີກແລ້ວ', message: 'ຍົກເລີກຄຳຂໍຈອງຂອງທ່ານແລ້ວ.' }); }
+                    catch (e) {
+                        console.error(e);
+                        await refreshAll(false);
+                        showModal({ type: 'error', title: 'ຍົກເລີກບໍ່ໄດ້', message: String(e.message || '').includes('CANNOT_CANCEL') ? 'ການຈອງນີ້ຖືກຜູ້ດູແລຕັດສິນແລ້ວ ຈຶ່ງຍົກເລີກເອງບໍ່ໄດ້. ກະລຸນາຕິດຕໍ່ຜູ້ດູແລ.' : 'ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.' });
+                    }
+                } });
+        };
+
         // ==========================================
-        // 7. ADMIN: LOGIN, DASHBOARD, APPROVE
+        // 7. ADMIN: dashboard, approve / reject
         // ==========================================
-        window.switchView = function (view) {
-            const onBooking = view === 'booking';
-            document.getElementById('bookingView').classList.toggle('hidden', !onBooking);
-            document.getElementById('adminView').classList.toggle('hidden', onBooking);
-            const on = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm cursor-pointer';
-            const off = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
-            document.getElementById('tabBooking').className = onBooking ? on : off;
-            document.getElementById('tabAdmin').className = onBooking ? off : on;
-            if (!onBooking) renderAdminArea();
+        window.setAdminTab = function (name) {
+            state.adminTab = name; applyView();
+            if (name === 'rooms') renderAdminRooms();
+            if (name === 'settings') renderAdminSettings();
         };
-
-        window.handleAdminLogin = async function (event) {
-            event.preventDefault();
-            const u = document.getElementById('adminUser').value.trim();
-            const p = document.getElementById('adminPass').value;
-            const errEl = document.getElementById('adminLoginError');
-            let ok = false;
-            try { ok = await api.login(u, p); } catch (e) { console.error(e); }
-            if (ok) {
-                state.isAdmin = true;
-                errEl.classList.add('hidden');
-                document.getElementById('adminPass').value = '';
-                await refreshAll();
-            } else {
-                errEl.classList.remove('hidden');
-            }
-        };
-
-        window.handleAdminLogout = async function () {
-            try { await api.logout(); } catch (e) { console.error(e); }
-            state.isAdmin = false;
-            state.adminBookings = [];
-            document.getElementById('adminUser').value = '';
-            document.getElementById('adminPass').value = '';
-            renderAdminArea();
-        };
-
-        function renderAdminArea() {
-            document.getElementById('adminLoginBox').classList.toggle('hidden', state.isAdmin);
-            document.getElementById('adminContent').classList.toggle('hidden', !state.isAdmin);
-            document.getElementById('tabAdmin').innerHTML = state.isAdmin
-                ? '<i class="fa-solid fa-unlock mr-1.5"></i>ຜູ້ດູແລລະບົບ'
-                : '<i class="fa-solid fa-lock mr-1.5"></i>ຜູ້ດູແລລະບົບ';
-            if (state.isAdmin) renderAdminDashboard();
-        }
-
         window.changeAdminWeek = function (d) { state.adminWeekOffset += d; renderAdminDashboard(); };
         window.resetAdminWeek = function () { state.adminWeekOffset = 0; renderAdminDashboard(); };
 
         function getWeekRange(offset) {
             const now = new Date();
             const diff = now.getDay() === 0 ? -6 : 1 - now.getDay();
-            const monday = new Date(now);
-            monday.setDate(now.getDate() + diff + offset * 7);
-            const sunday = new Date(monday);
-            sunday.setDate(monday.getDate() + 6);
+            const monday = new Date(now); monday.setDate(now.getDate() + diff + offset * 7);
+            const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
             return { startStr: formatDateISO(monday), endStr: formatDateISO(sunday), monday, sunday };
         }
 
         window.renderAdminDashboard = function () {
             if (!state.isAdmin) return;
             const { startStr, endStr, monday, sunday } = getWeekRange(state.adminWeekOffset);
-            document.getElementById('adminWeekRangeText').textContent =
-                `ວັນທີ ${monday.getDate()} ${LAO_MONTHS[monday.getMonth()]} - ${sunday.getDate()} ${LAO_MONTHS[sunday.getMonth()]} ${sunday.getFullYear()}`;
+            document.getElementById('adminWeekRangeText').textContent = `ວັນທີ ${monday.getDate()} ${LAO_MONTHS[monday.getMonth()]} - ${sunday.getDate()} ${LAO_MONTHS[sunday.getMonth()]} ${sunday.getFullYear()}`;
 
-            const weekly = state.adminBookings.filter(b => b.date >= startStr && b.date <= endStr);
+            const weekAll = state.adminBookings.filter(b => b.date >= startStr && b.date <= endStr);
+            const weekly = weekAll.filter(b => ['pending', 'approved'].includes(getStatus(b)));
             const hoursOf = list => list.reduce((s, b) => s + (b.slots ? b.slots.length : 0), 0);
-
             document.getElementById('statTotalBookings').textContent = weekly.length;
+            document.getElementById('statRejected').textContent = weekAll.length - weekly.length;
             document.getElementById('statPending').textContent = weekly.filter(b => getStatus(b) === 'pending').length;
             document.getElementById('statApproved').textContent = weekly.filter(b => getStatus(b) === 'approved').length;
             document.getElementById('statTotalHours').textContent = hoursOf(weekly);
 
-            const maxWeekly = 45; // 5 days x 9 hours
-            const roomStats = ROOMS.map(room => {
+            const maxWeekly = state.settings.work_days.length * (state.settings.close_hour - state.settings.open_hour);
+            const roomStats = state.rooms.filter(r => r.isActive || weekly.some(b => b.roomId === r.id)).map(room => {
                 const rb = weekly.filter(b => b.roomId === room.id);
                 const hours = hoursOf(rb);
-                return { ...room, count: rb.length, hours, percent: Math.min(100, Math.round(hours / maxWeekly * 100)) };
+                return { ...room, count: rb.length, hours, percent: maxWeekly ? Math.min(100, Math.round(hours / maxWeekly * 100)) : 0 };
             });
             const top = [...roomStats].sort((a, b) => b.hours - a.hours)[0];
-            document.getElementById('statMostUsedRoom').textContent = top && top.hours > 0 ? `${top.shortName} (${top.hours} ຊມ.)` : 'ຍັງບໍ່ມີການນຳໃຊ້';
-
-            document.getElementById('roomUsageBars').innerHTML = roomStats.map(s => `
+            document.getElementById('statMostUsedRoom').textContent = top && top.hours > 0 ? `${top.name} (${top.hours} ຊມ.)` : 'ຍັງບໍ່ມີການນຳໃຊ້';
+            document.getElementById('roomUsageBars').innerHTML = roomStats.length === 0 ? '<div class="text-sm text-slate-400">ຍັງບໍ່ມີຫ້ອງ</div>' : roomStats.map(s => `
                 <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2">
-                        <span class="font-bold text-slate-900">${s.name} <span class="text-slate-500 font-normal">(ສູງສຸດ ${s.maxPeople} ທ່ານ)</span></span>
+                        <span class="font-bold text-slate-900">${escapeHTML(s.name)} <span class="text-slate-500 font-normal">(ສູງສຸດ ${s.maxPeople} ທ່ານ)</span></span>
                         <span class="text-blue-600 font-semibold">${s.count} ຄັ້ງ • ${s.hours} ຊົ່ວໂມງ (${s.percent}%)</span>
                     </div>
-                    <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-                        <div class="h-full bg-blue-600 rounded-full transition-all" style="width:${s.percent}%"></div>
-                    </div>
+                    <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-blue-600 rounded-full transition-all" style="width:${s.percent}%"></div></div>
                 </div>`).join('');
 
-            const roomFilter = document.getElementById('adminRoomFilter').value;
+            const rf = document.getElementById('adminRoomFilter');
+            const keep = rf.value || 'all';
+            rf.innerHTML = '<option value="all">ທຸກຫ້ອງປະຊຸມ</option>' + state.rooms.map(r => `<option value="${escapeHTML(r.id)}">${escapeHTML(r.name)}</option>`).join('');
+            rf.value = state.rooms.some(r => r.id === keep) ? keep : 'all';
+
             const statusFilter = document.getElementById('adminStatusFilter').value;
             const q = document.getElementById('adminSearchInput').value.trim().toLowerCase();
-
             const rows = state.adminBookings
-                .filter(b => roomFilter === 'all' || b.roomId === roomFilter)
+                .filter(b => rf.value === 'all' || b.roomId === rf.value)
                 .filter(b => statusFilter === 'all' || getStatus(b) === statusFilter)
-                .filter(b => !q || (b.bookerName || '').toLowerCase().includes(q) || (b.bookerPhone || '').toLowerCase().includes(q) || (b.topic || '').toLowerCase().includes(q))
+                .filter(b => !q || [b.bookerName, b.bookerPhone, b.bookerEmail, b.topic].some(v => (v || '').toLowerCase().includes(q)))
                 .sort((a, b) => b.date.localeCompare(a.date) || (a.slots[0] || '').localeCompare(b.slots[0] || ''));
 
             const tbody = document.getElementById('adminBookingsTableBody');
-            if (rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400 text-sm">ບໍ່ພົບຂໍ້ມູນການຈອງ</td></tr>`;
-                return;
-            }
+            if (rows.length === 0) { tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 text-sm">ບໍ່ພົບຂໍ້ມູນການຈອງ</td></tr>`; return; }
             tbody.innerHTML = rows.map(b => {
-                const room = ROOMS.find(r => r.id === b.roomId);
-                const approved = getStatus(b) === 'approved';
+                const st = getStatus(b), s = STATUS[st], id = escapeHTML(b.id);
                 return `
-                    <tr class="hover:bg-slate-50">
+                    <tr class="hover:bg-slate-50 align-top">
                         <td class="py-3 px-4 whitespace-nowrap text-slate-700 font-medium">${escapeHTML(b.date)}</td>
-                        <td class="py-3 px-4 whitespace-nowrap text-blue-600 font-semibold">${room ? room.shortName : escapeHTML(b.roomId)}</td>
+                        <td class="py-3 px-4 whitespace-nowrap text-blue-600 font-semibold">${escapeHTML(roomName(b.roomId))}</td>
                         <td class="py-3 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">${formatSlotsRange(b.slots)}</span></td>
-                        <td class="py-3 px-4 whitespace-nowrap text-slate-900 font-medium">${escapeHTML(b.bookerName)}</td>
-                        <td class="py-3 px-4 whitespace-nowrap text-slate-600">${escapeHTML(b.bookerPhone)}</td>
-                        <td class="py-3 px-4 text-center text-slate-700">${escapeHTML(b.attendees != null ? b.attendees : '-')}</td>
+                        <td class="py-3 px-4"><div class="font-medium text-slate-900">${escapeHTML(b.bookerName)}</div><div class="text-xs text-slate-500">${escapeHTML(b.bookerPhone)}</div><div class="text-xs text-slate-500">${escapeHTML(b.bookerEmail || '-')}</div></td>
+                        <td class="py-3 px-4 text-center text-slate-700">${escapeHTML(b.attendees ?? '-')}</td>
                         <td class="py-3 px-4 text-slate-600 max-w-[160px] truncate">${escapeHTML(b.topic || '-')}</td>
-                        <td class="py-3 px-4 whitespace-nowrap">
-                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${approved ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">
-                                ${approved ? 'ອະນຸມັດແລ້ວ' : 'ລໍຖ້າອະນຸມັດ'}
-                            </span>
-                        </td>
+                        <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold border whitespace-nowrap ${s.cls}">${s.label}</span>
+                            ${st === 'rejected' && b.decisionReason ? `<div class="text-[11px] text-slate-500 mt-1 max-w-[160px]">${escapeHTML(b.decisionReason)}</div>` : ''}</td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">
-                            ${approved ? '' : `<button onclick="approveBooking('${escapeHTML(b.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer mr-1"><i class="fa-solid fa-check mr-1"></i>ອະນຸມັດ</button>`}
-                            <button onclick="confirmDeleteBooking('${escapeHTML(b.id)}')" title="ຍົກເລີກການຈອງ" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs font-semibold transition cursor-pointer">
-                                <i class="fa-solid fa-trash-can mr-1"></i>ຍົກເລີກ
-                            </button>
+                            ${st === 'pending' ? `<button onclick="approveBooking('${id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer mr-1"><i class="fa-solid fa-check mr-1"></i>ອະນຸມັດ</button>` : ''}
+                            ${st === 'pending' || st === 'approved' ? `<button onclick="rejectBooking('${id}')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border border-amber-200 text-xs font-semibold cursor-pointer mr-1"><i class="fa-solid fa-ban mr-1"></i>${st === 'approved' ? 'ຍົກເລີກ' : 'ບໍ່ອະນຸມັດ'}</button>` : ''}
+                            <button onclick="confirmDeleteBooking('${id}')" title="ລຶບລາຍການ" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
                         </td>
                     </tr>`;
             }).join('');
         };
 
-        window.approveBooking = async function (id) {
+        async function runDecision(id, decision, reason) {
+            try {
+                await api.decide(id, decision, reason);
+                await refreshAll(false);
+                showModal({ type: 'success', title: decision === 'approved' ? 'ອະນຸມັດແລ້ວ' : 'ບໍ່ອະນຸມັດແລ້ວ',
+                    message: decision === 'approved' ? 'ຜູ້ຈອງຈະເຫັນສະຖານະ "ອະນຸມັດແລ້ວ" ໃນ "ການຈອງຂອງຂ້ອຍ" ແລະ ປະຕິທິນໜ້າຫຼັກຈະປ່ຽນເປັນ "ຈອງແລ້ວ".' : 'ຊ່ວງເວລານີ້ກັບມາວ່າງ ແລະ ຜູ້ຈອງຈະເຫັນເຫດຜົນໃນ "ການຈອງຂອງຂ້ອຍ".' });
+            } catch (e) {
+                console.error(e);
+                await refreshAll(false);
+                const msg = String(e.message || e);
+                showModal({ type: 'error', title: 'ເກີດຂໍ້ຜິດພາດ', message: msg.includes('BAD_STATE') ? 'ສະຖານະຂອງການຈອງນີ້ປ່ຽນໄປແລ້ວ (ອາດມີການຍົກເລີກ ຫຼື ຕັດສິນແລ້ວ).' : msg.includes('FORBIDDEN') ? 'ບໍ່ມີສິດຜູ້ດູແລ — ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່.' : 'ດຳເນີນການບໍ່ສຳເລັດ ກະລຸນາລອງໃໝ່.' });
+            }
+        }
+        window.approveBooking = function (id) {
             if (!state.isAdmin) return;
-            try { await api.approve(id); await refreshAll(); }
-            catch (e) { console.error(e); showModal({ type: 'error', title: 'ເກີດຂໍ້ຜິດພາດ', message: 'ບໍ່ສາມາດອະນຸມັດໄດ້ — ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່ ແລ້ວລອງອີກຄັ້ງ.' }); }
+            const b = state.adminBookings.find(x => x.id === id);
+            showModal({ type: 'confirm', title: 'ອະນຸມັດການຈອງ', confirmText: 'ອະນຸມັດ', confirmClass: 'bg-emerald-600 hover:bg-emerald-700',
+                message: `ອະນຸມັດການຈອງຂອງ <strong>${escapeHTML(b ? b.bookerName : '')}</strong> ?`, onConfirm: () => runDecision(id, 'approved', '') });
         };
-
+        window.rejectBooking = function (id) {
+            if (!state.isAdmin) return;
+            const b = state.adminBookings.find(x => x.id === id);
+            showModal({ type: 'confirm', title: 'ບໍ່ອະນຸມັດ / ຍົກເລີກການຈອງ', confirmText: 'ຢືນຢັນ', confirmClass: 'bg-rose-600 hover:bg-rose-700', needReason: true,
+                message: `ການຈອງຂອງ <strong>${escapeHTML(b ? b.bookerName : '')}</strong> ຈະຖືກປະຕິເສດ ແລະ ຊ່ວງເວລານີ້ຈະກັບມາວ່າງ.`, onConfirm: (reason) => runDecision(id, 'rejected', reason) });
+        };
         window.confirmDeleteBooking = function (id) {
             if (!state.isAdmin) return;
-            showModal({
-                type: 'confirm',
-                title: 'ຢືນຢັນການຍົກເລີກການຈອງ',
-                message: 'ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການຍົກເລີກ ແລະ ລຶບລາຍການຈອງນີ້?',
+            showModal({ type: 'confirm', title: 'ລຶບລາຍການຈອງ', confirmText: 'ຢືນຢັນລຶບ', confirmClass: 'bg-rose-600 hover:bg-rose-700',
+                message: 'ລຶບລາຍການນີ້ຖາວອນ — ຜູ້ຈອງຈະບໍ່ເຫັນມັນໃນ "ການຈອງຂອງຂ້ອຍ" ອີກ. ຖ້າຕ້ອງການໃຫ້ຜູ້ຈອງຮູ້ເຫດຜົນ ໃຫ້ກົດ "ບໍ່ອະນຸມັດ" ແທນ.',
                 onConfirm: async () => {
-                    try { await api.remove(id); await refreshAll(); }
-                    catch (e) { console.error(e); showModal({ type: 'error', title: 'ເກີດຂໍ້ຜິດພາດ', message: 'ບໍ່ສາມາດລຶບໄດ້ — ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່ ແລ້ວລອງອີກຄັ້ງ.' }); }
-                }
-            });
+                    try { await api.remove(id); await refreshAll(false); }
+                    catch (e) { console.error(e); showModal({ type: 'error', title: 'ເກີດຂໍ້ຜິດພາດ', message: 'ລຶບບໍ່ສຳເລັດ — ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່.' }); }
+                } });
         };
 
         // ==========================================
-        // 8. MODAL
+        // 8. ADMIN: rooms + settings
         // ==========================================
-        function showModal({ type, title, message, onConfirm }) {
+        function renderAdminRooms() {
+            if (!state.isAdmin) return;
+            const box = document.getElementById('roomsAdminList');
+            if (state.rooms.length === 0) { box.innerHTML = '<div class="text-sm text-slate-400 italic">ຍັງບໍ່ມີຫ້ອງ — ເພີ່ມຫ້ອງທຳອິດດ້ານລຸ່ມ</div>'; return; }
+            box.innerHTML = state.rooms.map(r => {
+                const id = escapeHTML(r.id);
+                return `
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end p-3 rounded-xl border border-slate-200 ${r.isActive ? 'bg-slate-50' : 'bg-slate-100 opacity-75'}">
+                    <div class="sm:col-span-5"><label class="block text-[11px] text-slate-500 mb-1">ຊື່ຫ້ອງ</label><input id="rn_${id}" type="text" maxlength="100" value="${escapeHTML(r.name)}" class="inp"></div>
+                    <div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ຄົນສູງສຸດ</label><input id="rc_${id}" type="number" min="1" max="1000" value="${r.maxPeople}" class="inp"></div>
+                    <div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ລຳດັບ</label><input id="ro_${id}" type="number" value="${r.sortOrder}" class="inp"></div>
+                    <div class="sm:col-span-1 flex items-center gap-2 pb-3"><input id="ra_${id}" type="checkbox" ${r.isActive ? 'checked' : ''} class="w-4 h-4"><label for="ra_${id}" class="text-xs text-slate-600">ເປີດ</label></div>
+                    <div class="sm:col-span-2"><button onclick="saveRoomRow('${id}')" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-floppy-disk mr-1"></i>ບັນທຶກ</button></div>
+                </div>`;
+            }).join('');
+        }
+
+        async function afterConfigSaved(title) {
+            await refreshAll(true);
+            renderAdminRooms(); renderAdminSettings();
+            showModal({ type: 'success', title, message: 'ບັນທຶກແລ້ວ. ຜູ້ໃຊ້ທຸກຄົນຈະເຫັນການປ່ຽນແປງພາຍໃນບໍ່ເທົ່າໃດວິນາທີ.' });
+        }
+        window.saveRoomRow = async function (id) {
+            const name = document.getElementById('rn_' + id).value.trim();
+            const cap = parseInt(document.getElementById('rc_' + id).value, 10);
+            const order = parseInt(document.getElementById('ro_' + id).value, 10) || 0;
+            const active = document.getElementById('ra_' + id).checked;
+            if (!name || !Number.isInteger(cap) || cap < 1) { showModal({ type: 'warning', title: 'ຂໍ້ມູນບໍ່ຖືກຕ້ອງ', message: 'ກະລຸນາປ້ອນຊື່ຫ້ອງ ແລະ ຈຳນວນຄົນສູງສຸດ (ຢ່າງໜ້ອຍ 1).' }); return; }
+            try { await api.saveRoom({ id, name, maxPeople: cap, isActive: active, sortOrder: order }); await afterConfigSaved('ບັນທຶກຫ້ອງແລ້ວ'); }
+            catch (e) { console.error(e); showModal({ type: 'error', title: 'ເກີດຂໍ້ຜິດພາດ', message: 'ບັນທຶກບໍ່ສຳເລັດ — ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່.' }); }
+        };
+        window.addRoom = async function () {
+            const name = document.getElementById('newRoomName').value.trim();
+            const cap = parseInt(document.getElementById('newRoomCap').value, 10);
+            if (!name || !Number.isInteger(cap) || cap < 1) { showModal({ type: 'warning', title: 'ຂໍ້ມູນບໍ່ຄົບ', message: 'ກະລຸນາປ້ອນຊື່ຫ້ອງ ແລະ ຈຳນວນຄົນສູງສຸດ.' }); return; }
+            const order = state.rooms.reduce((m, r) => Math.max(m, r.sortOrder), 0) + 1;
+            try {
+                await api.saveRoom({ name, maxPeople: cap, isActive: true, sortOrder: order });
+                document.getElementById('newRoomName').value = ''; document.getElementById('newRoomCap').value = '';
+                await afterConfigSaved('ເພີ່ມຫ້ອງແລ້ວ');
+            } catch (e) { console.error(e); showModal({ type: 'error', title: 'ເກີດຂໍ້ຜິດພາດ', message: 'ເພີ່ມຫ້ອງບໍ່ສຳເລັດ — ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່.' }); }
+        };
+
+        function renderAdminSettings() {
+            if (!state.isAdmin) return;
+            const s = state.settings, v = (id, val) => { document.getElementById(id).value = val; };
+            v('setOrgName', s.org_name); v('setOrgSub', s.org_subtitle); v('setOpen', s.open_hour); v('setClose', s.close_hour);
+            document.getElementById('setWorkdays').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(d => `
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm cursor-pointer">
+                    <input type="checkbox" name="wd" value="${d}" ${s.work_days.includes(d) ? 'checked' : ''} class="w-4 h-4">ວັນ${ISO_DAY_NAMES[d]}</label>`).join('');
+        }
+        window.saveSettings = async function () {
+            const g = id => document.getElementById(id).value.trim();
+            const open = parseInt(g('setOpen'), 10), close = parseInt(g('setClose'), 10);
+            const days = [...document.querySelectorAll('input[name="wd"]:checked')].map(i => parseInt(i.value, 10));
+            if (!g('setOrgName')) { showModal({ type: 'warning', title: 'ຂໍ້ມູນບໍ່ຄົບ', message: 'ກະລຸນາປ້ອນຊື່ໜ່ວຍງານ.' }); return; }
+            if (!(open >= 0 && open <= 23 && close >= 1 && close <= 24 && close > open)) { showModal({ type: 'warning', title: 'ເວລາບໍ່ຖືກຕ້ອງ', message: 'ເວລາເປີດຕ້ອງນ້ອຍກວ່າເວລາປິດ (ເປີດ 0-23, ປິດ 1-24).' }); return; }
+            if (days.length === 0) { showModal({ type: 'warning', title: 'ຍັງບໍ່ໄດ້ເລືອກວັນ', message: 'ກະລຸນາເລືອກຢ່າງໜ້ອຍ 1 ວັນ.' }); return; }
+            try { await api.saveSettings({ org_name: g('setOrgName'), org_subtitle: g('setOrgSub'), open_hour: open, close_hour: close, work_days: days }); await afterConfigSaved('ບັນທຶກການຕັ້ງຄ່າແລ້ວ'); }
+            catch (e) { console.error(e); showModal({ type: 'error', title: 'ເກີດຂໍ້ຜິດພາດ', message: 'ບັນທຶກບໍ່ສຳເລັດ — ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່.' }); }
+        };
+
+        // ==========================================
+        // 9. MODAL
+        // ==========================================
+        function showModal({ type, title, message, onConfirm, confirmText, confirmClass, needReason }) {
             const modal = document.getElementById('customModal');
-            const iconBox = document.getElementById('modalIconContainer');
-            const actions = document.getElementById('modalActions');
+            const iconBox = document.getElementById('modalIconContainer'), actions = document.getElementById('modalActions');
+            const reasonBox = document.getElementById('modalReason'), reasonErr = document.getElementById('modalReasonError');
             document.getElementById('modalTitle').textContent = title;
             document.getElementById('modalMessage').innerHTML = message;
-
+            reasonBox.classList.add('hidden'); reasonErr.classList.add('hidden'); reasonBox.value = '';
             const base = 'w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 ';
-            if (type === 'success') {
-                iconBox.className = base + 'bg-blue-100 text-blue-600';
-                iconBox.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
-                actions.innerHTML = `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 cursor-pointer">ຕົກລົງ</button>`;
-            } else if (type === 'error') {
-                iconBox.className = base + 'bg-rose-100 text-rose-600';
-                iconBox.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
-                actions.innerHTML = `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700 cursor-pointer">ປິດໜ້າຕ່າງ</button>`;
-            } else if (type === 'confirm') {
-                iconBox.className = base + 'bg-amber-100 text-amber-600';
-                iconBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
-                actions.innerHTML = `
-                    <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 cursor-pointer">ຍົກເລີກ</button>
-                    <button id="modalConfirmBtn" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700 cursor-pointer">ຢືນຢັນລຶບ</button>`;
-                document.getElementById('modalConfirmBtn').onclick = () => { closeModal(); if (onConfirm) onConfirm(); };
-            } else {
-                iconBox.className = base + 'bg-amber-100 text-amber-600';
-                iconBox.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
-                actions.innerHTML = `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 cursor-pointer">ເຂົ້າໃຈແລ້ວ</button>`;
-            }
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            const okBtn = (cls, txt) => `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl ${cls} text-white font-bold text-sm cursor-pointer">${txt}</button>`;
+            if (type === 'success') { iconBox.className = base + 'bg-blue-100 text-blue-600'; iconBox.innerHTML = '<i class="fa-solid fa-circle-check"></i>'; actions.innerHTML = okBtn('bg-blue-600 hover:bg-blue-700', 'ຕົກລົງ'); }
+            else if (type === 'error') { iconBox.className = base + 'bg-rose-100 text-rose-600'; iconBox.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>'; actions.innerHTML = okBtn('bg-rose-600 hover:bg-rose-700', 'ປິດໜ້າຕ່າງ'); }
+            else if (type === 'confirm') {
+                iconBox.className = base + 'bg-amber-100 text-amber-600'; iconBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                actions.innerHTML = `<button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 cursor-pointer">ປິດ</button>
+                    <button id="modalConfirmBtn" class="px-5 py-2.5 rounded-xl ${confirmClass || 'bg-rose-600 hover:bg-rose-700'} text-white font-bold text-sm cursor-pointer">${confirmText || 'ຢືນຢັນ'}</button>`;
+                if (needReason) reasonBox.classList.remove('hidden');
+                document.getElementById('modalConfirmBtn').onclick = () => {
+                    const reason = reasonBox.value.trim();
+                    if (needReason && reason.length < 3) { reasonErr.classList.remove('hidden'); return; }
+                    closeModal(); if (onConfirm) onConfirm(reason);
+                };
+            } else { iconBox.className = base + 'bg-amber-100 text-amber-600'; iconBox.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>'; actions.innerHTML = okBtn('bg-blue-600 hover:bg-blue-700', 'ເຂົ້າໃຈແລ້ວ'); }
+            modal.classList.remove('hidden'); modal.classList.add('flex');
         }
-        window.closeModal = function () {
-            const modal = document.getElementById('customModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
+        window.closeModal = function () { const m = document.getElementById('customModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
 
         // ==========================================
-        // 9. START
+        // 10. START
         // ==========================================
         async function init() {
             if (CONFIGURED) {
                 try {
                     const mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
                     sb = mod.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
-                    const { data: { session } } = await sb.auth.getSession();
-                    if (session) {
-                        const { data } = await sb.rpc('is_admin');
-                        state.isAdmin = data === true;
-                    }
-                } catch (e) {
-                    console.error(e);
-                    setBanner('error');
-                    renderAll();
-                    return;
-                }
-            } else {
-                seedDemo();
-                setBanner('demo');
-            }
-            await refreshAll();
-            setInterval(refreshAll, 30000); // pick up other people's bookings every 30 s
+                    const user = await api.getSessionUser();
+                    if (user) await onSignedIn(user);
+                    // signed out elsewhere (other tab / expired session)
+                    sb.auth.onAuthStateChange((event) => { if (event === 'SIGNED_OUT' && state.user) { onSignedOut(); refreshAll(true); } });
+                } catch (e) { console.error(e); setBanner('error'); renderAll(); return; }
+            } else { seedDemo(); setBanner('demo'); }
+            await refreshAll(true);
+            // keep every open page up to date: bookings every 15 s, rooms/settings every minute, and when the tab is shown again
+            setInterval(() => { tick++; refreshAll(tick % 4 === 0); }, REFRESH_MS);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAll(true); });
         }
         window.addEventListener('DOMContentLoaded', init);
     </script>
